@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free STEM Lab: science experiments, 3D printing and coding for ages 12 to 16</title>
+<meta name="description" content="Free, hand-picked science experiments, 3D printing and coding resources for ages 12 to 16, in English and Spanish. Every link goes straight to the museum, university or team that made it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free STEM Lab">
+<meta property="og:description" content="Free science experiments, 3D printing and coding for ages 12 to 16, in English and Spanish.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%232747d9'/%3E%3Cpath d='M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9V3' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M7.6 14h8.8l2 4.2a1 1 0 0 1-.9 1.3H6.5a1 1 0 0 1-.9-1.3z' fill='%23ffc93c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* Free STEM Lab. Type: Schibsted Grotesk for text, IBM Plex Mono for labels and metadata.
+   Colour: one cobalt field (nav, hero, footer), yellow for highlights and the safety band,
+   topic colours used only as small markers. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111318);--ink:light-dark(#16182a,#ececf1);--soft:light-dark(#4d5268,#a9aebf);
+--panel:light-dark(#f4f5f8,#1a1d24);--tint:light-dark(#eef1fd,#161c36);--line:light-dark(#dcdfe8,#2e323d);--edge:light-dark(#9a9fb2,#5a5f6e);
+--field:light-dark(#2747d9,#1b2a86);--act:light-dark(#2747d9,#9aabff);--on-act:light-dark(#ffffff,#0c1030);--link:light-dark(#2340c4,#a8b7ff);
+--sun:#ffc93c;--focus:light-dark(#16182a,#ffc93c);
+--sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+p{margin:0}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--sun);color:#1d1600;font-weight:700;padding:10px 16px;border-radius:4px}.skip:focus{top:12px}
+h1,h2,h3{font-family:var(--sans);font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+nav,.hero,footer{--focus:var(--sun)}
+
+nav{background:var(--field);color:#fff;padding:6px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:none;display:flex;gap:10px;align-items:center;margin-right:auto;min-height:48px}
+.logo svg{width:24px;height:24px;flex:none}
+nav a.n{text-decoration:none;font-weight:500;font-size:16px;color:#dfe5ff;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+nav a.n:hover{color:#fff;text-decoration:underline}
+.langbtn{font:600 15px var(--sans);min-height:44px;padding:6px 14px;border-radius:4px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+.langbtn:hover{background:rgba(255,255,255,.12)}
+
+.hero{background:var(--field);color:#fff;padding-bottom:0;border-top:1px solid rgba(255,255,255,.14)}
+.hero .intro{max-width:46rem}
+.hero h1{font-size:clamp(34px,4.8vw,56px);letter-spacing:-.03em;line-height:1.05}
+.hero p{margin-top:20px;font-size:19px;line-height:1.5;color:#e2e7ff;max-width:36em}
+.hero .facts{margin-top:24px;font:400 14px/1.6 var(--mono);color:#c9d2ff;display:flex;flex-wrap:wrap;max-width:none}
+.facts .f:not(:last-child)::after{content:"/";margin:0 .75em;opacity:.55}
+.cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:4px;font:700 17px/1.2 var(--sans);text-decoration:none;background:var(--sun);color:#1d1600;border:2px solid var(--sun);cursor:pointer}
+.btn:hover{background:#ffe08a;border-color:#ffe08a}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn svg{width:20px;height:20px;flex:none}
+.scene{display:block;width:100%;height:clamp(150px,20vw,240px);margin-top:clamp(28px,4vw,48px)}
+.head-mv{animation:slide 3.2s ease-in-out infinite alternate}
+@keyframes slide{from{transform:translateX(-28px)}to{transform:translateX(28px)}}
+
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 56px;align-items:start;margin-bottom:32px}
+.lead{color:var(--soft);max-width:62ch}
+.meta,.count{font:400 14px/1.55 var(--mono);color:var(--soft)}
+
+.missions .lead{margin:10px 0 28px}
+main:focus{outline:none}
+.picks{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pick a{display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 18px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:4px;text-decoration:none;background:var(--panel)}
+.pick a:hover{border-color:var(--ink);border-left-color:var(--c)}
+.pick b{font-size:19px;line-height:1.2;letter-spacing:-.01em;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.pick a:hover b{text-decoration-thickness:2px}
+.pick span{font-size:15px;color:var(--ink)}
+.pick small{margin-top:auto;padding-top:6px;font:400 13px/1.45 var(--mono);color:var(--soft);display:block}
+.pick small i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0}
+.sub{font-size:24px;letter-spacing:-.015em}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
+.mission{border-top:3px solid var(--c);padding-top:16px}
+.mission h3{margin-bottom:4px}
+.mission ol{list-style:none;padding:0;margin:0;counter-reset:s}
+.mission li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);border-bottom:1px solid var(--line)}
+.mission li::before{content:counter(s,decimal-leading-zero);font:500 14px/1 var(--mono);color:var(--soft);padding-top:17px}
+.mission li a{display:block;padding:12px 0;text-decoration:none;min-height:44px}
+.mission li a b{font-weight:600;color:var(--link);text-decoration:underline}
+.mission li a span{display:block;font-size:15px;color:var(--soft)}
+.mission li a:hover b{text-decoration-thickness:2px}
+.mnote{margin-top:4px;font-size:15px}
+.mnote a{display:inline-block;padding:10px 0;min-height:44px;color:var(--link);font-weight:600}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.search{flex:1 1 280px;max-width:520px;position:relative}
+.search input{width:100%;font:16px var(--sans);padding:11px 14px 11px 40px;border-radius:4px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);min-height:46px}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:17px;height:17px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.chip{font:500 15px var(--sans);min-height:44px;padding:8px 14px;border-radius:4px;border:1px solid color-mix(in srgb,var(--edge) 70%,var(--bg));background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .count{font-size:13px}.chip[aria-pressed=true] .count{color:inherit;opacity:.75}
+.estog::before{content:"";width:14px;height:14px;border:1.5px solid currentColor;border-radius:2px;flex:none}
+.estog[aria-pressed=true]::before{background:var(--sun);border-color:var(--sun);box-shadow:inset 0 0 0 2px var(--ink)}
+.fbtn svg{width:18px;height:18px}
+.fbtn[aria-expanded=true]{border-color:var(--ink)}
+.fcount{font:500 13px var(--mono)}
+.filters{margin:4px 0 8px;padding:6px 0 10px;border-bottom:1px solid color-mix(in srgb,var(--edge) 60%,var(--bg))}
+.flabel{margin:10px 0 2px;font:400 13px/1.4 var(--mono);color:var(--soft)}
+#xcount,#count{margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+
+.rlist{margin-top:24px;border-top:2px solid var(--ink)}
+.res{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) minmax(0,16rem);grid-template-areas:"n d a";gap:8px 36px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rn{grid-area:n}.rd{grid-area:d}.ra{grid-area:a}
+.by{font-size:15px;color:var(--soft);margin-top:3px}
+.rd p:first-child{max-width:62ch}
+.meta{margin-top:8px}
+.meta b{font-weight:500;color:var(--ink)}
+.meta>span{white-space:nowrap}
+.sq{display:inline-block;width:9px;height:9px;background:var(--c);margin-right:7px;vertical-align:1px}
+.ra{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-content:flex-start}
+.go{flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:600;font-size:15px;line-height:1.25;background:var(--act);color:var(--on-act);border:1px solid var(--act);border-radius:4px;padding:10px 14px;min-height:44px}
+.go:hover{background:color-mix(in srgb,var(--act) 82%,var(--ink))}
+.go.alt{background:transparent;color:var(--ink);border-color:var(--edge)}
+.go.alt:hover{border-color:var(--ink)}
+.star{width:44px;height:44px;flex:none;border-radius:4px;border:1px solid var(--edge);background:transparent;color:var(--soft);cursor:pointer;display:grid;place-items:center}
+.star svg{width:20px;height:20px}
+.star:hover{color:var(--ink);border-color:var(--ink)}
+.star[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.star[aria-pressed=true] path{fill:var(--sun)}
+.res:focus,.xp:focus{outline:none}
+.res.hit,.xp.hit{outline:3px solid var(--sun);outline-offset:6px}
+.empty{padding:28px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.empty button{margin-top:12px}
+
+.near{background:var(--tint)}
+.near .sh{margin-bottom:28px}
+.places{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.place{padding:18px 0 20px;border-top:1px solid var(--edge)}
+.place h3{font-size:18px}
+.place h3 a{color:var(--link)}
+.place p{margin-top:6px;font-size:16px;max-width:60ch}
+.place p a{color:var(--link)}
+.place .meta{margin-top:6px}
+.flag{display:inline-block;margin-left:8px;font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:5px 7px;border-radius:3px;background:var(--sun);color:#1d1600;vertical-align:3px}
+.tips{margin-top:28px;padding:18px 20px;border-left:3px solid var(--sun);background:var(--bg);max-width:76ch;font-size:16px}
+.tips b{font-weight:700}
+
+.exp{background:var(--panel)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin:0 0 40px}
+.tlabel{grid-column:1/-1;font:500 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:10px}
+.tool{display:block;padding:14px 0;border-top:1px solid var(--edge);text-decoration:none}
+.tool b{font-weight:600;color:var(--link);text-decoration:underline}
+.tool:hover b{text-decoration-thickness:2px}
+.tool span{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+.xnote{margin-top:16px;padding:12px 16px;background:var(--bg);border-left:3px solid var(--sun);font-size:16px}
+.xnote a{color:var(--link);font-weight:600;display:inline-block;padding:4px 0}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:20px}
+.xp{background:var(--bg);border-radius:4px;box-shadow:inset 0 3px 0 var(--c);padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px}
+.kick{font:500 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.xp .by{margin-top:-4px}
+.xp .meta{margin-top:0}
+.safe{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;padding:4px 10px 4px 8px;border-radius:3px}
+.safe i{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.safe-g{background:color-mix(in srgb,#2f9e44 15%,var(--bg));color:light-dark(#1c5e29,#9be3ad)}
+.safe-a{background:color-mix(in srgb,#ffb000 26%,var(--bg));color:light-dark(#6b4100,#ffd98a)}
+.mat{font-size:15px;color:var(--soft)}
+.mat b{color:var(--ink);font-weight:600}
+.note{font-size:15px;color:var(--soft);padding-left:12px;border-left:2px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.acts .go{flex:1 1 auto}
+.done{min-height:44px;border-radius:4px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 15px var(--sans);padding:8px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.done svg{width:17px;height:17px}
+.done:hover{border-color:var(--ink)}
+.done[aria-pressed=true]{background:#237a34;border-color:#237a34;color:#fff}
+
+.rules{background:var(--sun);color:#1d1600;--focus:#1d1600}
+.rules .lead{color:#4a3a00;margin-top:10px}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:32px 0 0;padding:0;list-style:none;counter-reset:r}
+.rule{border-top:2px solid #1d1600;padding-top:12px;counter-increment:r}
+.rule::before{content:counter(r,decimal-leading-zero);font:500 14px var(--mono);display:block;margin-bottom:8px}
+.rule b{font-size:20px;font-weight:700;letter-spacing:-.01em;display:block;margin-bottom:4px}
+.rule p{font-size:16px}
+.key{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:32px;font-size:15px;font-weight:600}
+.key span{display:inline-flex;gap:8px;align-items:center}
+.key i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1.5px solid #1d1600}
+
+footer{background:var(--field);color:#e2e7ff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px 64px}
+footer h2{color:#fff;font-size:24px;margin-bottom:14px}
+footer p{margin:0 0 12px;max-width:62ch;font-size:16px}
+footer a{color:#fff}
+#showSaved{display:inline-block;padding:10px 0;font-weight:600}
+.choose{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.25);padding-top:22px}
+.choose h3{color:#fff;font-size:19px;margin-bottom:10px}
+.choose ul{margin:0;padding-left:1.1em;max-width:78ch;font-size:16px;display:grid;gap:6px}
+.about{grid-column:1/-1;font:400 14px/1.65 var(--mono);color:#c9d2ff;max-width:none}
+
+
+.boston{background:var(--panel)}
+.boston .sh,.sugg .sh{margin-bottom:24px}
+.places .meta.where{margin-top:2px}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0;list-style:none}
+.ptags li{font:500 13px/1 var(--mono);padding:6px 8px;border-radius:3px;background:var(--bg);border:1px solid var(--edge)}
+.ptags li.paid{background:var(--sun);color:#1d1600;border-color:transparent}
+.place .more{display:inline-block;margin-top:8px;padding:6px 0;font-size:15px}
+.sugg{background:var(--tint)}
+.sform{display:grid;gap:14px;max-width:640px}
+.sform label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.sform input,.sform select,.sform textarea{font:400 16px var(--sans);min-height:44px;padding:10px 12px;border-radius:4px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.sform textarea{min-height:96px;resize:vertical}
+.sform .hint{font-weight:400;font-size:14px;color:var(--soft)}
+.sform .warnp{padding:12px 16px;border-left:3px solid var(--sun);background:var(--bg);font-size:15px}
+.sout{display:grid;gap:10px;max-width:640px;margin-top:20px}
+.sout textarea{font:400 14px/1.5 var(--mono);min-height:130px;padding:10px 12px;border-radius:4px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px}
+.serr{color:light-dark(#9b1c1c,#ffb4b4);font-weight:600}
+@media(max-width:1000px){.picks{grid-template-columns:repeat(2,minmax(0,1fr))}.res{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n a" "d a"}.ra{max-width:16rem}}
+@media(max-width:900px){.mgrid,.tools{grid-template-columns:minmax(0,1fr)}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sh{grid-template-columns:minmax(0,1fr)}.places{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.picks{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "d" "a"}.ra{justify-content:flex-start;max-width:none}.rgrid,footer .wrap{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:0 18px}.logo{order:-2}.langbtn{order:-1}nav a.n{font-size:15px;padding:10px 0}.hero p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mv{animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<nav aria-label="Main" data-i18n-aria="navMain"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5h6M10 2.5v6.2L4.2 18.6A2 2 0 0 0 6 21.5h12a2 2 0 0 0 1.8-2.9L14 8.7V2.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.3 14h9.4l2.4 4.9a1 1 0 0 1-.9 1.4H5.8a1 1 0 0 1-.9-1.4z" fill="#ffc93c"/></svg><span data-i18n="brand">Free STEM Lab</span></a>
+  <a class="n" href="#experiments" data-i18n="nExp">Experiments</a>
+  <a class="n" href="#explore" data-i18n="nExplore">Websites</a>
+  <a class="n" href="#boston" data-i18n="nBoston">Near Boston</a>
+  <a class="n" href="#safety" data-i18n="nSafety">Safety</a>
+  <a class="n" href="#grown-ups" data-i18n="nGrown">Parents &amp; teachers</a>
+  <button type="button" class="langbtn" id="lang" lang="es">Español</button>
+</div></nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="intro">
+      <h1 data-i18n="h1">Real science you can do yourself</h1>
+      <p data-i18n="heroP">Pull DNA out of peas, launch a stomp rocket, build a tiny motor. Free experiments, 3D printing and coding for ages 12 to 16.</p>
+      <p class="cta"><a class="btn" href="#experiments" data-ev="hero-experiments" data-i18n="ctaExp">Find an experiment</a><button type="button" class="btn ghost" id="surprise"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/><circle cx="13" cy="13" r="1.5" fill="currentColor"/><circle cx="13" cy="7" r="1.5" fill="currentColor"/><circle cx="7" cy="13" r="1.5" fill="currentColor"/></svg><span data-i18n="ctaRnd">Surprise me</span></button></p>
+      <p class="facts"><span class="f"><span id="nRes">21</span> <span data-i18n="stRes">free sites</span></span><span class="f"><span id="nExp">56</span> <span data-i18n="stExp">experiments</span></span><span class="f" data-i18n="stUpd">Updated November 2026</span></p>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" role="img" data-i18n-aria="scene" aria-label="Line drawing of a lab bench: a 3D printer making a small rocket, a beaker, a flask, test tubes, a laptop with code on screen and a rocket on its launch pad">
+    <g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 196H1200"/><path d="M0 205H1200" stroke-opacity=".35"/>
+      <path d="M30 196v-14h72v14M38 182v-12h58v12" stroke-opacity=".7"/>
+      <g transform="translate(120 46)">
+        <rect x="0" y="0" width="180" height="150" rx="3"/>
+        <path d="M16 12v126M164 12v126" stroke-opacity=".45"/>
+        <path d="M16 34h148"/>
+        <path d="M30 132h120"/>
+        <path d="M80 132v-24c0-9 5-16 10-21c5 5 10 12 10 21v24z" fill="#ffc93c" stroke="none"/>
+        <g class="head-mv mv"><rect x="76" y="26" width="28" height="20" rx="2" fill="#ffc93c" stroke="none"/><path d="M86 46h8l-4 7z" fill="#fff" stroke="none"/></g>
+      </g>
+      <path d="M338 116h64M346 116v76a4 4 0 0 0 4 4h40a4 4 0 0 0 4-4v-76"/>
+      <path d="M347 152h46v41H347z" fill="#fff" fill-opacity=".16" stroke="none"/>
+      <path d="M346 140h12M346 160h8M346 180h12" stroke-opacity=".6"/>
+      <path d="M489 66h32M494 66v46l-40 76a5 5 0 0 0 4 8h94a5 5 0 0 0 4-8l-40-76V66"/>
+      <path d="M475 150h60l20 38a5 5 0 0 1-4 7h-92a5 5 0 0 1-4-7z" fill="#ffc93c" stroke="none"/>
+      <circle cx="500" cy="134" r="4"/><circle cx="511" cy="118" r="3"/><circle cx="504" cy="98" r="2.5"/>
+      <path d="M584 150h72M588 150v46M652 150v46"/>
+      <path d="M596 112v68a6 6 0 0 0 12 0v-68M614 112v68a6 6 0 0 0 12 0v-68M632 112v68a6 6 0 0 0 12 0v-68"/>
+      <path d="M615 160h10v20a5 5 0 0 1-10 0z" fill="#fff" fill-opacity=".3" stroke="none"/>
+      <rect x="684" y="80" width="152" height="104" rx="4"/>
+      <path d="M672 184h176l10 12H662z"/>
+      <path d="M700 100h44M712 116h70M712 132h52M700 148h36M700 164h60" stroke-opacity=".75"/>
+      <path d="M752 100h30" stroke="#ffc93c"/>
+      <path d="M1010 60c14 14 20 34 20 56v56h-40v-56c0-22 6-42 20-56z"/>
+      <circle cx="1010" cy="108" r="8"/>
+      <path d="M990 146l-14 24v16l14-8M1030 146l14 24v16l-14-8"/>
+      <path d="M962 196v-8h96v8"/>
+      <path d="M1084 196V70M1084 104h-24M1084 144h-24" stroke-opacity=".55"/>
+      <circle cx="1128" cy="58" r="15"/><ellipse cx="1128" cy="58" rx="29" ry="7" transform="rotate(-15 1128 58)" stroke-opacity=".6"/>
+    </g>
+  </svg>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="exp band" id="experiments">
+  <div class="wrap">
+    <div class="sh">
+      <h2 data-i18n="xH">Experiments</h2>
+      <p class="lead" data-i18n="xLead">Each card shows the time, what you need and whether an adult should be around.</p>
+    </div>
+    <div class="controls">
+      <label class="search" for="xq"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr" data-i18n="xSr">Search experiments</span><input id="xq" type="search" data-i18n-ph="xPh" placeholder="Search, e.g. DNA, rocket, battery" autocomplete="off"></label>
+      <button type="button" class="chip fbtn" id="xfbtn" aria-expanded="false" aria-controls="xfilters"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="fBtn">Filter</span><span class="fcount" id="xfcount"></span></button>
+    </div>
+    <div class="filters" id="xfilters" hidden>
+      <p class="flabel" data-i18n="fInt">What are you into?</p>
+      <div class="chips" id="xints" role="group" aria-label="What are you into?" data-i18n-aria="gInt"></div>
+      <p class="flabel" data-i18n="fAgeX">How old are you?</p>
+      <div class="chips" id="xage" role="group" aria-label="Age" data-i18n-aria="gAge"></div>
+      <p class="flabel" data-i18n="fWhere">Where?</p>
+      <div class="chips" id="xwhere" role="group" aria-label="Where" data-i18n-aria="gWhere"></div>
+      <p class="flabel" data-i18n="fLang">Language</p>
+      <div class="chips"><button class="chip estog" type="button" aria-pressed="false" lang="es"><span data-i18n="esFilter">En español</span></button></div>
+    </div>
+    <p class="count" id="xcount" aria-live="polite"></p>
+    <p class="xnote" id="xnote" hidden></p>
+    <div class="xgrid" id="xcards"></div>
+    <div class="empty" id="xempty" hidden></div>
+    <div class="tools" role="group" aria-label="Lab tools" data-i18n-aria="tools">
+      <p class="tlabel" data-i18n="toolsH">Free tools for your own experiments</p>
+      <a class="tool" data-ev="tool-phyphox" href="https://phyphox.org" target="_blank" rel="noopener"><b>phyphox</b><span data-i18n="tPhy">An app that turns your phone's sensors into lab instruments.</span></a>
+      <a class="tool" data-ev="tool-codap" href="https://codap.concord.org" target="_blank" rel="noopener"><b>CODAP</b><span data-i18n="tCodap">A data tool for graphing your results. No account needed.</span></a>
+      <a class="tool" data-ev="tool-stellarium" href="https://stellarium-web.org" target="_blank" rel="noopener"><b>Stellarium Web</b><span data-i18n="tStel">A planetarium in your browser that shows the sky from where you are.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="missions band" id="missions">
+  <div class="wrap">
+    <h2 data-i18n="mH">Not sure? Start here</h2>
+    <p class="lead" data-i18n="mLead">Four easy first experiments.</p>
+    <ol class="picks" id="picks"></ol>
+    <h3 class="sub" data-i18n="mH2">Or follow a path</h3>
+    <p class="lead" data-i18n="mLead2">Three steps each, easiest first.</p>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+
+
+<section class="rules band" id="safety">
+  <div class="wrap">
+    <h2 data-i18n="rH">Before you start</h2>
+    <p class="lead" data-i18n="rLead">Four rules for every experiment on this page.</p>
+    <ol class="rgrid">
+      <li class="rule"><b data-i18n="r1h">Grown-up nearby</b><p data-i18n="r1">Get an adult to help with anything that uses heat, chemicals, sharp tools or mains power.</p></li>
+      <li class="rule"><b data-i18n="r2h">Goggles on</b><p data-i18n="r2">Wear safety glasses for experiments, even kitchen ones. Vinegar in the eye really hurts.</p></li>
+      <li class="rule"><b data-i18n="r3h">Watch, don't copy</b><p data-i18n="r3">Some chemistry videos on YouTube are filmed in professional labs. Watch them, but only try experiments written for home.</p></li>
+      <li class="rule"><b data-i18n="r4h">Ask before sign-ups</b><p data-i18n="r4">Some sites need a free account. Check with a parent first, especially if you're under 13.</p></li>
+    </ol>
+    <div class="key" role="group" aria-label="Safety colours on experiment cards" data-i18n-aria="keyAria">
+      <span><i style="background:#2f9e44"></i><span data-i18n="kG">Green: fine to do on your own</span></span>
+      <span><i style="background:#ffb000"></i><span data-i18n="kA">Amber: have an adult nearby</span></span>
+      <span data-i18n="kR">Always read the full instructions first.</span>
+    </div>
+  </div>
+</section>
+
+<section class="wall band" id="explore">
+  <div class="wrap">
+    <div class="sh">
+      <h2 data-i18n="wH">Free websites to go further</h2>
+      <p class="lead" data-i18n="wLead">Simulations, courses, 3D models and coding tools. Star the ones you like.</p>
+    </div>
+    <div class="controls">
+      <label class="search" for="q"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr" data-i18n="wSr">Search resources</span><input id="q" type="search" data-i18n-ph="wPh" placeholder="Search, e.g. rocket, Python, Arduino" autocomplete="off"></label>
+      <button type="button" class="chip fbtn" id="rfbtn" aria-expanded="false" aria-controls="rfilters"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="fBtn">Filter</span><span class="fcount" id="rfcount"></span></button>
+    </div>
+    <div class="filters" id="rfilters" hidden>
+      <p class="flabel" data-i18n="fTopic">Topic</p>
+      <div class="chips" id="topics" role="group" aria-label="Topic" data-i18n-aria="gTopic"></div>
+      <p class="flabel" data-i18n="fAge">Age</p>
+      <div class="chips" id="ages" role="group" aria-label="Age" data-i18n-aria="gAge"></div>
+      <p class="flabel" data-i18n="fLang">Language</p>
+      <div class="chips"><button class="chip estog" type="button" aria-pressed="false" lang="es"><span data-i18n="esFilter">En español</span></button></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="rlist" id="cards"></div>
+    <div class="empty" id="empty" hidden></div>
+  </div>
+</section>
+
+<section class="near band" id="find-3d" aria-labelledby="find3dH">
+  <div class="wrap">
+    <div class="sh">
+      <h2 id="find3dH" data-i18n="nH">No 3D printer at home? Use one near you</h2>
+      <p class="lead" data-i18n="nLead">Libraries, makerspaces and Fab Labs often let you 3D print for free or cheap. Rules vary, so check first.</p>
+    </div>
+    <ul class="places">
+      <li class="place">
+        <h3 data-i18n="n1h">Your public library</h3>
+        <p data-i18n="n1">Many public libraries have 3D printers, often free or a few cents per gram. Some let you run the printer yourself; at others, staff 3D print your file for you. Some makerspaces are for ages 13 and up, with younger kids coming along with a parent, so call or check the library's website first and bring your library card. EveryLibrary has a short <a href="https://action.everylibrary.org/how_to_find_a_makerspace_near_you" target="_blank" rel="noopener" data-ev="find3d-everylibrary">guide to finding a makerspace near you</a>.</p>
+      </li>
+      <li class="place">
+        <h3><a href="https://makerspace.com/" target="_blank" rel="noopener" data-ev="find3d-makedir"><span data-i18n="n2h">Makerspace Directory</span><span aria-hidden="true"> &#8599;</span><span class="sr" data-i18n="ntab"> (opens in a new tab)</span></a></h3>
+        <p data-i18n="n2">A directory of makerspaces around the world, kept up by the maker community. Filter by country and type of space.</p>
+        <p class="meta" data-i18n="n2m">From Make:</p>
+      </li>
+      <li class="place">
+        <h3><a href="https://www.fablabs.io/labs" target="_blank" rel="noopener" data-ev="find3d-fablabs"><span data-i18n="n3h">Fab Lab map</span><span aria-hidden="true"> &#8599;</span><span class="sr" data-i18n="ntab"> (opens in a new tab)</span></a><span class="flag" data-i18n="n3f">Good for Spanish-speaking countries</span></h3>
+        <p data-i18n="n3">The official list of Fab Labs: about 1,500 in more than 90 countries, including many in Latin America and Spain. Many of them run programs for young people.</p>
+        <p class="meta">fablabs.io</p>
+      </li>
+      <li class="place">
+        <h3><a href="https://nationofmakers.us/resources-folder" target="_blank" rel="noopener" data-ev="find3d-nationofmakers"><span data-i18n="n4h">Nation of Makers map</span><span aria-hidden="true"> &#8599;</span><span class="sr" data-i18n="ntab"> (opens in a new tab)</span></a></h3>
+        <p data-i18n="n4">A crowdsourced map of maker organizations in the US, including spaces in libraries, museums and schools.</p>
+        <p class="meta" data-i18n="n4m">United States only</p>
+      </li>
+    </ul>
+    <p class="tips" data-i18n="nTips"><b>Before you go:</b> save your design as an STL file (in Tinkercad, choose Export, then .STL) and put it on a USB stick or have it ready to email. Ask what it costs, whether there are size or time limits, and whether a parent needs to come with you. Your school's science or technology teacher may also have access to a 3D printer.</p>
+  </div>
+</section>
+
+<section class="boston band" id="boston" aria-labelledby="bostonH">
+  <div class="wrap">
+    <div class="sh">
+      <h2 id="bostonH" data-i18n="bH">Near Boston: places to make things</h2>
+      <p class="lead" data-i18n="bLead">Libraries and makerspaces around Boston where teens can 3D print and use real tools. Most are free.</p>
+    </div>
+    <ul class="places" id="bgrid"></ul>
+    <p class="tips" data-i18n="bTips"><b>Good to know:</b> hours, age rules and who can use each space change, so check the website or call before you go. Bring your library card and your design saved as an STL file.</p>
+  </div>
+</section>
+
+
+<section class="sugg band" id="suggest" aria-labelledby="suggH">
+  <div class="wrap">
+    <div class="sh">
+      <h2 id="suggH" data-i18n="sH">Know a great experiment or place?</h2>
+      <p class="lead" data-i18n="sLead">Suggest it and we'll check it against our rules before adding it.</p>
+    </div>
+    <form class="sform" id="sform" novalidate>
+      <p class="warnp" data-i18n="sPriv"><b>Keep it private:</b> don't write your name, email, age, school or address. We only need the idea.</p>
+      <label><span data-i18n="sType">What is it?</span>
+        <select id="stype">
+          <option value="exp" data-i18n="sT1">An experiment</option>
+          <option value="web" data-i18n="sT2">A website</option>
+          <option value="place" data-i18n="sT3">A place near Boston</option>
+        </select></label>
+      <label><span data-i18n="sName">What is it called?</span><input id="sname" type="text" maxlength="120" autocomplete="off"></label>
+      <label><span data-i18n="sLink">Link</span> <span class="hint" data-i18n="sLinkH">Paste the web address if it has one.</span><input id="slink" type="url" maxlength="300" autocomplete="off" inputmode="url"></label>
+      <label><span data-i18n="sWhy">Why is it good?</span> <span class="hint" data-i18n="sOpt">Optional</span><textarea id="swhy" maxlength="500"></textarea></label>
+      <p class="serr" id="serr" role="alert" hidden></p>
+      <div class="sbtns"><button type="submit" class="btn" data-i18n="sMake">Get my suggestion ready</button></div>
+    </form>
+    <div class="sout" id="sout" hidden>
+      <label for="stext" class="flabel" data-i18n="sReady">Your suggestion</label>
+      <textarea id="stext" readonly></textarea>
+      <div class="sbtns">
+        <button type="button" class="btn" id="scopy" data-i18n="sCopy">Copy it</button>
+        <a class="btn ghost" id="sformlink" hidden target="_blank" rel="noopener" data-i18n="sForm">Open the suggestion form</a>
+        <a class="btn ghost" id="smail" hidden data-i18n="sMail">A grown-up can email it</a>
+      </div>
+      <p class="count" id="sstat" aria-live="polite"></p>
+      <p id="shelp"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band" id="grown-ups">
+  <div class="wrap">
+    <div>
+      <h2 data-i18n="fH">For parents and teachers</h2>
+      <p data-i18n="f1">Every resource here is free to use. A few ask for a free account to save work or download files; each entry says which, and most of those sites have extra rules for under-13s.</p>
+      <p data-i18n="f2">Chemistry picks lean on activities designed for home and classroom use with everyday materials. The age groups are suggestions, so let curious kids move up a level.</p>
+      <p data-i18n="f3">Experiment safety colours are our own guide, not the source site's. For deeper guidance, the free <a href="https://science.cleapss.org.uk/Resource-Info/All-in-one-Student-Safety-Sheets.aspx" target="_blank" rel="noopener" data-ev="foot-cleapss">CLEAPSS Student Safety Sheets</a> are written for schools. iNaturalist needs a parent's permission for under-13s; its Seek app is the kid-friendly alternative.</p>
+      <p id="privacyNote" hidden data-i18n="fP">Privacy: this site counts visits and clicks with GoatCounter so we know which experiments people use, in each language. It uses no cookies, asks for no names or emails and keeps no IP addresses; we only ever see totals. Your saved stars, “Done it” ticks and language choice stay on your own device.</p>
+      <p data-i18n="f4">Most linked sites are in English. Use the “En español” filter to find the ones with a Spanish version.</p>
+    </div>
+    <div>
+      <h2 data-i18n="fS">Saved list</h2>
+      <p id="savedSummary">Nothing saved yet. Star a resource in the list above to keep it here.</p>
+      <p><a href="#explore" id="showSaved" data-i18n="showSaved">Show only my saved sites</a></p>
+    </div>
+    <div class="choose">
+      <h3 data-i18n="cH">How we choose what goes on this site</h3>
+      <ul>
+        <li data-i18n="c1">It has to be free in practice: no trial, no card. If an account is needed, the entry says so, along with any under-13 rules.</li>
+        <li data-i18n="c2">It comes from a source we trust: museums, universities, science agencies, scientific societies or education nonprofits. Sites where anyone can upload, like Thingiverse and Instructables, are marked.</li>
+        <li data-i18n="c3">It suits ages 12 to 16 and explains why something happens, not only what happens. Hands-on beats watching.</li>
+        <li data-i18n="c4">Experiments use cheap, everyday materials. Anything with heat, flammable or stinging liquids, launching, sharp tools or going out after dark is marked amber.</li>
+        <li data-i18n="c6">Local places are run by libraries, schools, universities, museums or established nonprofits. Anything paid or with entry rules is marked.</li>
+        <li data-i18n="c5">Each link is checked by hand and goes straight to the activity. Summaries are in our own words, and the Spanish label only appears where a Spanish version exists.</li>
+      </ul>
+    </div>
+    <p class="about" data-i18n="fAbout">About this page: put together and checked by hand by a parent who works in education. Last updated November 2026.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== ANALYTICS SETUP =====
+   Leave this empty to turn counting off.
+   To turn it on, put your GoatCounter code between the quotes,
+   e.g. if your dashboard is at https://freestemlab.goatcounter.com, use 'freestemlab'. */
+window.STEMLAB_GC='';
+/* ===== SUGGESTIONS SETUP =====
+   Fill in one or both. Leave empty to hide that button.
+   STEMLAB_SUGGEST_FORM: a Google Form link. In the form settings, turn OFF "Collect email addresses".
+   STEMLAB_SUGGEST_EMAIL: an address a parent or teacher can send the suggestion to. */
+window.STEMLAB_SUGGEST_FORM='';
+window.STEMLAB_SUGGEST_EMAIL='';
+</script>
+<script>
+{
+/* ---------- Language ---------- */
+let lang=(()=>{try{const s=localStorage.getItem('stemlab-lang');if(s==='es'||s==='en')return s}catch(e){}return (navigator.language||'').toLowerCase().startsWith('es')?'es':'en'})();
+const ES=()=>lang==='es';
+const STR_ES={
+ c6:'Los lugares locales los organizan bibliotecas, escuelas, universidades, museos u organizaciones sin fines de lucro establecidas. Lo que es de pago o tiene requisitos de entrada está marcado.',
+ nBoston:"Cerca de Boston",
+ fAgeX:"¿Cuántos años tienes?",
+ bH:"Cerca de Boston: lugares para crear",
+ bLead:"Bibliotecas y makerspaces de Boston y alrededores donde los adolescentes pueden imprimir en 3D y usar herramientas de verdad. La mayoría son gratis.",
+ bTips:"<b>Bueno saber:</b> los horarios, las reglas de edad y quién puede usar cada espacio cambian, así que revisa el sitio web o llama antes de ir. Lleva tu credencial de la biblioteca y tu diseño guardado como archivo STL.",
+ sH:"¿Conoces un buen experimento o lugar?",
+ sLead:"Sugiérelo y lo revisaremos con nuestras reglas antes de agregarlo.",
+ sPriv:"<b>Cuida tu privacidad:</b> no escribas tu nombre, correo, edad, escuela ni dirección. Solo necesitamos la idea.",
+ sType:"¿Qué es?",
+ sT1:"Un experimento",
+ sT2:"Un sitio web",
+ sT3:"Un lugar cerca de Boston",
+ sName:"¿Cómo se llama?",
+ sLink:"Enlace",
+ sLinkH:"Pega la dirección web si tiene una.",
+ sWhy:"¿Por qué es bueno?",
+ sOpt:"Opcional",
+ sMake:"Preparar mi sugerencia",
+ sReady:"Tu sugerencia",
+ sCopy:"Copiarla",
+ sForm:"Abrir el formulario de sugerencias",
+ sMail:"Un adulto puede enviarla por correo",
+ skip:'Saltar al contenido',brand:'Laboratorio STEM Gratis',nMissions:'Por dónde empezar',nExplore:'Sitios web',nExp:'Experimentos',nSafety:'Seguridad',nGrown:'Padres y docentes',
+ h1:'Ciencia de verdad, hecha por ti',
+ fBtn:'Filtrar',fInt:'¿Qué te interesa?',fWhere:'¿Dónde?',fLang:'Idioma',fTopic:'Tema',fAge:'Edad',
+ heroP:'Saca ADN de unos chícharos, lanza un cohete de aire, arma un motor diminuto. Experimentos, impresión 3D y programación gratis para jóvenes de 12 a 16 años.',
+ ctaExp:'Busca un experimento',ctaRnd:'Sorpréndeme',
+ stRes:'sitios gratuitos',stExp:'experimentos',stUpd:'Actualizado en noviembre de 2026',
+ mH:'¿No sabes cuál? Empieza aquí',mLead:'Cuatro experimentos fáciles para empezar.',
+ mH2:'O sigue un camino',mLead2:'Tres pasos cada uno, del más fácil al más difícil.',
+ wH:'Sitios web gratis para ir más allá',wLead:'Simulaciones, cursos, modelos 3D y herramientas para programar. Marca con estrella los que te gusten.',
+ wSr:'Buscar recursos',esFilter:'Disponible en español',
+ nH:'¿No tienes impresora 3D en casa? Usa una cerca de ti',
+ nLead:'Las bibliotecas, los makerspaces y los Fab Labs muchas veces te dejan imprimir en 3D gratis o barato. Las reglas cambian, así que pregunta antes.',
+ n1h:'Tu biblioteca pública',
+ n1:'Muchas bibliotecas públicas tienen impresoras 3D, a menudo gratis o por unos centavos por gramo. En algunas puedes usar la impresora tú mismo; en otras, el personal imprime tu archivo por ti. Algunos makerspaces son para mayores de 13 años y los más chicos tienen que ir con su papá o su mamá, así que llama o revisa el sitio web de la biblioteca antes de ir y lleva tu credencial. EveryLibrary tiene una <a href="https://action.everylibrary.org/how_to_find_a_makerspace_near_you" target="_blank" rel="noopener" data-ev="find3d-everylibrary">guía para encontrar un makerspace cerca de ti</a> (en inglés).',
+ n2h:'Directorio de makerspaces',n2:'Un directorio de makerspaces de todo el mundo que mantiene la propia comunidad maker. Puedes filtrar por país y por tipo de espacio.',n2m:'De Make: (en inglés)',
+ n3h:'Mapa de Fab Labs',n3f:'Útil en países de habla hispana',n3:'La lista oficial de Fab Labs: unos 1,500 en más de 90 países, muchos de ellos en América Latina y España. Muchos tienen programas para jóvenes.',
+ n4h:'Mapa de Nation of Makers',n4:'Un mapa colaborativo de organizaciones maker en Estados Unidos, que incluye espacios en bibliotecas, museos y escuelas.',n4m:'Solo Estados Unidos',
+ ntab:' (se abre en una pestaña nueva)',
+ nTips:'<b>Antes de ir:</b> guarda tu diseño como archivo STL (en Tinkercad, elige Exportar y luego .STL) y llévalo en una memoria USB o tenlo listo para mandarlo por correo. Pregunta cuánto cuesta, si hay límites de tamaño o de tiempo y si tiene que acompañarte tu papá o tu mamá. Tu profesor de ciencias o de tecnología también podría tener acceso a una impresora 3D.',
+ xH:'Experimentos',xLead:'Cada tarjeta dice cuánto tarda, qué necesitas y si conviene tener a un adulto cerca. La mayoría de las instrucciones están en inglés.',
+ toolsH:'Herramientas gratis para tus propios experimentos',
+ tPhy:'Una app que convierte los sensores de tu teléfono en instrumentos de laboratorio.',tCodap:'Una herramienta de datos para graficar tus resultados. No necesitas cuenta.',tStel:'Un planetario en tu navegador que muestra el cielo desde donde estás.',
+ xSr:'Buscar experimentos',
+ rH:'Antes de empezar',rLead:'Cuatro reglas para todos los experimentos de esta página.',
+ r1h:'Un adulto cerca',r1:'Pide ayuda a un adulto con todo lo que use calor, productos químicos, herramientas filosas o algo que se conecte a la corriente.',
+ r2h:'Gafas puestas',r2:'Usa gafas de seguridad en los experimentos, incluso en los de cocina. El vinagre en el ojo duele de verdad.',
+ r3h:'Mira, no copies',r3:'Algunos videos de química en YouTube se graban en laboratorios profesionales. Míralos, pero solo intenta experimentos escritos para hacer en casa.',
+ r4h:'Pregunta antes de registrarte',r4:'Algunos sitios piden una cuenta gratuita. Consulta primero con tu papá o tu mamá, sobre todo si tienes menos de 13 años.',
+ kG:'Verde: puedes hacerlo por tu cuenta',kA:'Ámbar: con un adulto cerca',kR:'Lee siempre las instrucciones completas primero.',
+ fH:'Para padres y docentes',
+ f1:'Todos los recursos de esta página son gratuitos. Algunos piden una cuenta gratuita para guardar trabajo o descargar archivos; cada ficha indica cuáles, y la mayoría de esos sitios tienen reglas especiales para menores de 13 años.',
+ f2:'Los recursos de química se basan en actividades pensadas para la casa y el aula con materiales cotidianos. Los grupos de edad son sugerencias: deja que los más curiosos suban de nivel.',
+ f3:'Los colores de seguridad de los experimentos son una guía nuestra, no del sitio original. Para más orientación, las <a href="https://science.cleapss.org.uk/Resource-Info/All-in-one-Student-Safety-Sheets.aspx" target="_blank" rel="noopener" data-ev="foot-cleapss">hojas de seguridad para estudiantes de CLEAPSS</a> (en inglés) están escritas para escuelas. iNaturalist necesita el permiso de un padre o madre para menores de 13 años; su app Seek es la alternativa pensada para niños.',
+ f4:'La mayoría de los sitios enlazados están en inglés. Usa el filtro “Disponible en español” para ver los que tienen versión en español.',
+ fP:'Privacidad: este sitio cuenta visitas y clics con GoatCounter para saber qué experimentos se usan, en cada idioma. No usa cookies, no pide nombres ni correos y no guarda direcciones IP; solo vemos totales. Tus estrellas guardadas, las marcas de “Hecho” y el idioma elegido se quedan en tu propio dispositivo.',
+ fS:'Tu lista guardada',showSaved:'Mostrar solo mis sitios guardados',
+ cH:'Cómo elegimos lo que aparece aquí',
+ c1:'Tiene que ser gratis de verdad: sin periodos de prueba ni tarjeta. Si hace falta una cuenta, la ficha lo dice, junto con las reglas para menores de 13 años.',
+ c2:'Viene de una fuente confiable: museos, universidades, agencias científicas, sociedades científicas u organizaciones educativas sin fines de lucro. Los sitios donde cualquiera puede subir contenido, como Thingiverse e Instructables, están señalados.',
+ c3:'Es adecuado para jóvenes de 12 a 16 años y explica por qué pasan las cosas, no solo qué pasa. Preferimos lo que se hace con las manos a lo que solo se mira.',
+ c4:'Los experimentos usan materiales baratos y comunes. Todo lo que tenga calor, líquidos inflamables o que irritan, lanzamientos, herramientas filosas o salir de noche va marcado en ámbar.',
+ c5:'Revisamos cada enlace a mano y lleva directo a la actividad. Los resúmenes están escritos con nuestras propias palabras, y la etiqueta de español solo aparece cuando existe una versión en español.',
+ fAbout:'Sobre esta página: la prepara y la revisa a mano una madre o un padre que se dedica a la educación. Última actualización: noviembre de 2026.'
+};
+const PH_ES={wPh:'Busca, p. ej. cohete, Python, Arduino',xPh:'Busca, p. ej. ADN, cohete, batería'};
+const ARIA_ES={navMain:'Principal',scene:'Dibujo de líneas de una mesa de laboratorio: una impresora 3D que fabrica un cohete pequeño, un vaso de precipitados, un matraz, tubos de ensayo, una laptop con código en la pantalla y un cohete en su plataforma de lanzamiento',gTopic:'Tema',gAge:'Edad',gInt:'¿Qué te interesa?',gWhere:'Dónde',gAge:'Edad',tools:'Herramientas de laboratorio',keyAria:'Colores de seguridad en las tarjetas de experimentos'};
+const U={
+ en:{open:'Open ',nt:' (opens in a new tab)',a16:'Ages 12 to 16',a12:'Best for 12 to 13',a14:'Best for 14 to 16',all:'Everything',allAges:'All ages',ages12:'Ages 12 to 13',ages14:'Ages 14 to 16',savedChip:'My saved list',
+  showing:(n,t)=>`Showing ${n} of ${t}`,emptySaved:'Your saved list is empty. Star any resource to add it.',showAll:'Show everything',emptyQ:'No matches. Try a different word or topic.',clear:'Clear filters',
+  saved:(n,l)=>`You've saved ${n}: ${l}.`,noneSaved:'Nothing saved yet. Star a resource in the list above to keep it here.',save:'Save ',saveT:'Save to my list',esTag:'En español',esBtn:'En español',
+  need:'You need:',instr:'Get the instructions',doneIt:'Done it',green:'Green: do it on your own',amber:'Amber: adult nearby',lv:['','Easy','Medium','Challenging'],
+  allInt:'All topics',any:'Anywhere',xshow:(n,t,d)=>`Showing ${n} of ${t} · ${d} done`,xempty:'No experiments match. Try a different word, topic, age or place.',p3d:'No 3D printer at home?',p3dL:'Find one you can use near you',p3dS:'No 3D printer at home? <a href="#find-3d" data-ev="find3d-snowflake">Find one near you</a>.',langBtn:'Español',langAria:'Cambiar a español',title:'Free STEM Lab: science experiments, 3D printing and coding for ages 12 to 16',sNeed:'Please write what it is called, or paste a link.',sPII:'That looks like an email address or phone number. Please take out personal details first.',sHead:'Suggestion for Free STEM Lab',sTypeL:'Type',sNameL:'Name',sLinkL:'Link',sWhyL:'Why it is good',sCopied:'Copied. Now paste it into the form, or give it to a parent or teacher to send.',sCopyFail:'Could not copy automatically. Select the text above and copy it.',sNone:'Give the text to a parent or teacher so they can pass it on to us.',sSome:'Copy it, then paste it into the form. Ask a parent or teacher first if you are under 13.'},
+ es:{open:'Abrir ',nt:' (se abre en una pestaña nueva)',a16:'De 12 a 16 años',a12:'Ideal para 12 a 13 años',a14:'Ideal para 14 a 16 años',all:'Todo',allAges:'Todas las edades',ages12:'De 12 a 13 años',ages14:'De 14 a 16 años',savedChip:'Mi lista guardada',
+  showing:(n,t)=>`Mostrando ${n} de ${t}`,emptySaved:'Tu lista guardada está vacía. Marca cualquier recurso con la estrella para agregarlo.',showAll:'Mostrar todo',emptyQ:'No hay resultados. Prueba con otra palabra o tema.',clear:'Borrar filtros',
+  saved:(n,l)=>`Has guardado ${n}: ${l}.`,noneSaved:'Todavía no has guardado nada. Marca un recurso con la estrella para tenerlo aquí.',save:'Guardar ',saveT:'Guardar en mi lista',esTag:'Versión en español',esBtn:'Versión en español',
+  need:'Necesitas:',instr:'Ver las instrucciones',doneIt:'Hecho',green:'Verde: hazlo por tu cuenta',amber:'Ámbar: con un adulto cerca',lv:['','Fácil','Intermedio','Difícil'],
+  allInt:'Todos los temas',any:'Cualquier lugar',xshow:(n,t,d)=>`Mostrando ${n} de ${t} · ${d} hechos`,xempty:'Ningún experimento coincide. Prueba con otra palabra, tema, edad o lugar.',p3d:'¿No tienes impresora 3D en casa?',p3dL:'Encuentra una que puedas usar cerca de ti',p3dS:'¿No tienes impresora 3D en casa? <a href="#find-3d" data-ev="find3d-snowflake">Encuentra una cerca de ti</a>.',langBtn:'English',langAria:'Switch to English',title:'Laboratorio STEM Gratis: experimentos de ciencia, impresión 3D y programación para jóvenes de 12 a 16 años',sNeed:'Escribe cómo se llama o pega un enlace.',sPII:'Eso parece un correo electrónico o un número de teléfono. Quita primero tus datos personales.',sHead:'Sugerencia para Laboratorio STEM Gratis',sTypeL:'Tipo',sNameL:'Nombre',sLinkL:'Enlace',sWhyL:'Por qué es bueno',sCopied:'Copiada. Ahora pégala en el formulario o dásela a tu mamá, papá o profesor para que la envíe.',sCopyFail:'No se pudo copiar automáticamente. Selecciona el texto de arriba y cópialo.',sNone:'Dale el texto a tu mamá, papá o profesor para que nos lo haga llegar.',sSome:'Cópiala y luego pégala en el formulario. Si tienes menos de 13 años, pregunta primero a un adulto.'}
+};
+const u=k=>U[lang][k];
+const TAG_ES={'Free account':'Cuenta gratuita','No ads':'Sin anuncios','Free with code':'Gratis con código','Prusa account':'Cuenta de Prusa','Free models':'Modelos gratis','No account':'Sin cuenta','Home-safe':'Seguro en casa','Free account optional':'Cuenta gratuita opcional','No account to try':'Sin cuenta para probar','No account to read':'Sin cuenta para leer','Free to watch':'Gratis para ver','Community uploads':'Contenido de la comunidad'};
+const tg=x=>ES()?(TAG_ES[x]||x):x;
+const L=(o,f)=>ES()&&o[f+'E']?o[f+'E']:o[f];
+const tm=t=>ES()?t.replace(' to ',' a ').replace('hours','horas').replace('hour','hora'):t;
+
+/* ---------- Resources ---------- */
+const T={
+  make:{name:'3D design & printing',nameE:'Diseño e impresión 3D',c:'#ff5b3a',d:'#d13f1f',g:'<path d="M13 3l9 5v10l-9 5-9-5V8z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 8l9 5 9-5M13 13v10" fill="none" stroke="#fff" stroke-width="2.2"/>'},
+  chem:{name:'Chemistry & experiments',nameE:'Química y experimentos',c:'#e93d8f',d:'#c72a75',g:'<path d="M10 3h6M11 3v7l-6 11c-1 2 0 3 2 3h12c2 0 3-1 2-3l-6-11V3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M7.5 17h11" stroke="#fff" stroke-width="2.2"/>'},
+  sims:{name:'Simulations & courses',nameE:'Simulaciones y cursos',c:'#e09a00',d:'#946600',g:'<circle cx="13" cy="13" r="3" fill="#fff"/><ellipse cx="13" cy="13" rx="10" ry="4.2" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="13" cy="13" rx="10" ry="4.2" fill="none" stroke="#fff" stroke-width="2" transform="rotate(60 13 13)"/><ellipse cx="13" cy="13" rx="10" ry="4.2" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-60 13 13)"/>'},
+  code:{name:'Coding & electronics',nameE:'Programación y electrónica',c:'#2747d9',d:'#2747d9',g:'<path d="M9 7l-6 6 6 6M17 7l6 6-6 6M15 4l-4 18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'},
+  build:{name:'Build & discover',nameE:'Construye y descubre',c:'#12a5b8',d:'#0d7f8f',g:'<path d="M15 4a6 6 0 0 0-5 8l-6 6 4 4 6-6a6 6 0 0 0 8-5l-4 1-3-3z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>'}
+};
+const R=[
+ {id:'tinkercad',t:'make',n:'Tinkercad',by:'Autodesk',d:'Drag and drop shapes to design your own 3D objects, then export them for a 3D printer. It also does circuits and block coding. Under 13s sign up with a parent or a teacher\'s class code.',dE:'Arrastra y suelta formas para diseñar tus propios objetos 3D y luego expórtalos a una impresora 3D. También tiene circuitos y programación con bloques. Si tienes menos de 13 años, te registras con tu papá o tu mamá o con el código de clase de tu profesor.',k:'cad modeling keychain llavero',a:[12,14],tags:['Free account','No ads'],u:'https://www.tinkercad.com'},
+ {id:'slicer',t:'make',n:'First print with PrusaSlicer',nE:'Primera impresión con PrusaSlicer',s:'the slicing guide',sE:'la guía',by:'Prusa Knowledge Base',d:'A step-by-step guide to slicing, the step that turns a 3D model into instructions a printer can follow: layer height, supports, infill and checking the preview. PrusaSlicer is free, and the same settings exist in other slicers, so it helps even if your library has a different printer.',dE:'Una guía paso a paso para laminar, el paso que convierte un modelo 3D en instrucciones que la impresora puede seguir: altura de capa, soportes, relleno y revisión de la vista previa. PrusaSlicer es gratis y los mismos ajustes existen en otros laminadores, así que te sirve aunque tu biblioteca tenga otra impresora.',k:'slicer slicing gcode cura laminar laminador',a:[12,14],es:1,esU:'https://help.prusa3d.com/es/article/first-print-with-prusaslicer_1753',tags:['No account'],u:'https://help.prusa3d.com/article/first-print-with-prusaslicer_1753'},
+ {id:'printables',t:'make',n:'Printables',by:'Prusa Research',d:'Thousands of free 3D models plus design contests you can enter. Anyone can upload, and a few designers sell their models, so check for a price before you click download.',dE:'Miles de modelos 3D gratis y concursos de diseño en los que puedes participar. Cualquiera puede subir modelos y algunos diseñadores los venden, así que fíjate si tienen precio antes de descargar.',a:[14],tags:['Free models','Community uploads'],u:'https://www.printables.com'},
+ {id:'thingiverse',t:'make',n:'Thingiverse',by:'UltiMaker',d:'One of the biggest free libraries of 3D printable models. Anyone can upload, so look at photos of other people\'s prints before you start, then print the design or remix it in Tinkercad.',dE:'Una de las bibliotecas gratuitas más grandes de modelos para imprimir en 3D. Cualquiera puede subir diseños, así que mira las fotos de lo que imprimieron otros antes de empezar, y luego imprímelo o modifícalo en Tinkercad.',a:[12,14],tags:['Free models','Community uploads'],u:'https://www.thingiverse.com'},
+ {id:'acs',t:'chem',n:'Middle School Chemistry',nE:'Química para secundaria',s:'ACS Chemistry',sE:'Química ACS',by:'American Chemical Society',d:'Hands-on chemistry lessons with videos and molecule animations, using simple, cheap and safe materials. The lesson plans and student handouts also come as Spanish PDFs.',dE:'Lecciones prácticas de química con videos y animaciones de moléculas, usando materiales sencillos, baratos y seguros. Los planes de clase y las hojas para estudiantes también vienen en PDF en español.',a:[12],es:1,tags:['No account','Home-safe'],u:'https://www.acs.org/middleschoolchemistry.html'},
+ {id:'rsc',t:'chem',n:'Interactive periodic table',nE:'Tabla periódica interactiva',s:'the periodic table',sE:'la tabla periódica',by:'Royal Society of Chemistry',d:'Click any element for its history, uses, data and often a short podcast or video about it. Change the temperature view to see which elements are solid, liquid or gas, or switch to trends across the table.',dE:'Haz clic en cualquier elemento para ver su historia, sus usos, sus datos y, muchas veces, un podcast o video corto. Cambia la temperatura para ver qué elementos son sólidos, líquidos o gases, o pasa a las tendencias de la tabla. (En inglés)',k:'elements atoms periodic elementos átomos periódica',a:[14],tags:['No account'],u:'https://periodic-table.rsc.org/'},
+ {id:'snacks',t:'chem',n:'Science Snacks',s:'Science Snacks',by:'Exploratorium',d:'Bite-size experiments built from everyday stuff, each with a materials list, steps and the science explained. About twenty are also in Spanish, as "Bocadillos científicos".',dE:'Experimentos breves hechos con cosas cotidianas, cada uno con lista de materiales, pasos y la ciencia explicada. Unos veinte están en español como "Bocadillos científicos"; el resto está en inglés.',a:[12,14],es:1,esU:'https://www.exploratorium.edu/es/bocadillos-cientificos',tags:['No account','Home-safe'],u:'https://www.exploratorium.edu/snacks'},
+ {id:'buddies',t:'chem',n:'Science Buddies',s:'Science Buddies',by:'Science Buddies',d:'Over a thousand project ideas across every science, good for science fairs. The Topic Selection Wizard finds one that fits what you like. Some pages suggest kits to buy, but the projects work without them.',dE:'Más de mil ideas de proyectos de todas las ciencias, buenas para ferias de ciencias. Su asistente de temas te ayuda a encontrar uno que te guste. Algunas páginas sugieren comprar kits, pero los proyectos funcionan sin ellos. Las instrucciones están en inglés, aunque tiene un canal de YouTube con videos en español.',a:[12,14],tags:['No account'],u:'https://www.sciencebuddies.org'},
+ {id:'phet',t:'sims',n:'PhET Simulations',nE:'Simulaciones PhET',by:'University of Colorado Boulder',d:'Interactive simulations for physics, chemistry, biology and maths. Try experiments that would be too dangerous or expensive at home.',dE:'Simulaciones interactivas de física, química, biología y matemáticas. Prueba experimentos que serían demasiado peligrosos o caros en casa.',k:'circuits forces gravity atoms molecules circuitos átomos',a:[12,14],es:1,esU:'https://phet.colorado.edu/es/',tags:['No account'],u:'https://phet.colorado.edu'},
+ {id:'khan',t:'sims',n:'Khan Academy',by:'Khan Academy',d:'Free video lessons and practice for maths, biology, chemistry, physics and computing, at your own pace.',dE:'Lecciones en video y práctica gratuitas de matemáticas, biología, química, física y computación, a tu propio ritmo.',a:[12,14],es:1,esU:'https://es.khanacademy.org',tags:['Free account'],u:'https://www.khanacademy.org'},
+ {id:'nasa',t:'sims',n:'NASA STEM',by:'NASA',d:'NASA\'s own activities, videos and student challenges, including Artemis moon-mission projects and live Q&A calls with astronauts on the space station.',dE:'Actividades, videos y retos para estudiantes de la propia NASA, incluidos proyectos de las misiones Artemis a la Luna y sesiones de preguntas en vivo con astronautas de la estación espacial. Tiene un sitio de ciencia en español.',k:'rocket space planets astronomy moon mars cohete espacio luna',a:[12,14],es:1,esU:'https://ciencia.nasa.gov',tags:['No account'],u:'https://www.nasa.gov/learning-resources/'},
+ {id:'smithsonian',t:'sims',n:'Smithsonian Learning Lab',s:'Smithsonian',by:'Smithsonian',d:'Explore millions of museum objects, images and science collections, and build your own collections.',dE:'Explora millones de objetos de museo, imágenes y colecciones científicas, y crea tus propias colecciones.',a:[12],tags:['Free account optional'],u:'https://learninglab.si.edu'},
+ {id:'codeorg',t:'code',n:'CodeAI (formerly Code.org)',nE:'CodeAI (antes Code.org)',s:'CodeAI',by:'CodeAI',d:'Self-paced courses in coding, game design, app making and how AI works. Code.org changed its name to CodeAI in 2026; it is still free and nonprofit. Log in to save your progress.',dE:'Cursos a tu ritmo de programación, diseño de videojuegos, creación de apps y cómo funciona la inteligencia artificial. Code.org cambió su nombre a CodeAI en 2026; sigue siendo gratis y sin fines de lucro. Inicia sesión para guardar tu progreso.',k:'javascript code.org ai inteligencia artificial',a:[12,14],es:1,tags:['Free account'],u:'https://code.org/students'},
+ {id:'rpi',t:'code',n:'Raspberry Pi projects',nE:'Proyectos de Raspberry Pi',s:'Raspberry Pi',by:'Raspberry Pi Foundation',d:'Hundreds of free step-by-step projects in Scratch, Python, web design and electronics. You don\'t need a Raspberry Pi for most of them, and many are translated, including into Spanish.',dE:'Cientos de proyectos gratuitos paso a paso en Scratch, Python, diseño web y electrónica. Para la mayoría no necesitas una Raspberry Pi, y muchos están traducidos, también al español.',a:[12,14],es:1,tags:['No account'],u:'https://projects.raspberrypi.org'},
+ {id:'scratch',t:'code',n:'Scratch',by:'Scratch Foundation',d:'Make games, animations and stories by snapping code blocks together, then share them with the community.',dE:'Crea juegos, animaciones e historias uniendo bloques de código y compártelos con la comunidad.',a:[12],tags:['Free account'],u:'https://scratch.mit.edu'},
+ {id:'appinventor',t:'code',n:'MIT App Inventor',s:'App Inventor',by:'MIT',d:'Build real phone apps by snapping blocks together, and test them on your own phone.',dE:'Crea apps de verdad para el teléfono uniendo bloques y pruébalas en tu propio celular.',a:[14],tags:['Free account'],u:'https://appinventor.mit.edu'},
+ {id:'wokwi',t:'code',n:'Wokwi',by:'Wokwi',d:'Simulate Arduino, ESP32 and Raspberry Pi Pico circuits in your browser and learn electronics without buying parts. There are paid plans, but you won\'t need one.',dE:'Simula circuitos de Arduino, ESP32 y Raspberry Pi Pico en tu navegador y aprende electrónica sin comprar piezas. Tiene planes de pago, pero no te hacen falta. (En inglés)',a:[14],tags:['No account to try'],u:'https://wokwi.com'},
+ {id:'instructables',t:'build',n:'Instructables',by:'Autodesk',d:'Thousands of step-by-step build guides for 3D printing, electronics, science and crafts. They\'re written by users and nobody checks them for safety, so read the comments and skip anything that looks risky.',dE:'Miles de guías paso a paso para impresión 3D, electrónica, ciencia y manualidades. Las escriben los usuarios y nadie revisa que sean seguras, así que lee los comentarios y sáltate lo que parezca arriesgado. (En inglés)',k:'rocket robot cohete',a:[12,14],tags:['No account to read','Community uploads'],u:'https://www.instructables.com'},
+ {id:'engineergirl',t:'build',n:'EngineerTeen',by:'National Academy of Engineering',d:'Find out what engineers really do and how to get into engineering. This is the new home of EngineerGirl, now open to all teens.',dE:'Descubre qué hacen realmente los ingenieros y cómo llegar a serlo. Es el nuevo sitio de EngineerGirl, ahora abierto a todos los adolescentes. (En inglés)',k:'engineergirl careers role models women girls carreras ingenieras',a:[12,14],tags:['No account'],u:'https://www.engineerteen.org'},
+ {id:'zooniverse',t:'build',n:'Zooniverse',by:'Zooniverse',d:'Help real scientists by classifying galaxies, counting animals in camera-trap photos and more.',dE:'Ayuda a científicos de verdad clasificando galaxias, contando animales en fotos de cámaras trampa y más.',a:[12,14],tags:['No account'],u:'https://www.zooniverse.org'},
+ {id:'youtube',t:'build',n:'Science on YouTube',nE:'Ciencia en YouTube',by:'Four great channels',byE:'Cuatro canales geniales',d:'Crash Course for clear lessons, Mark Rober for engineering builds, NileRed for chemistry to watch, not copy, and Veritasium for mind-bending physics.',dE:'Crash Course para lecciones claras, Mark Rober para construcciones de ingeniería, NileRed para química que es mejor ver que copiar y Veritasium para física que te vuela la cabeza. (En inglés)',k:'rocket engineering video cohete',a:[12,14],tags:['Free to watch'],links:[['Crash Course','https://www.youtube.com/@crashcourse'],['Mark Rober','https://www.youtube.com/@MarkRober'],['NileRed','https://www.youtube.com/@NileRed'],['Veritasium','https://www.youtube.com/@veritasium']]}
+];
+const M=[
+ {t:'make',h:'Make your first 3D print',hE:'Haz tu primera impresión 3D',s:[['tinkercad','Design a keychain with your name on it','Diseña un llavero con tu nombre'],['thingiverse','Find a model and remix it','Encuentra un modelo y modifícalo'],['slicer','Learn to slice a model for the printer','Aprende a laminar un modelo para la impresora']]},
+ {t:'chem',h:'Do a real experiment',hE:'Haz un experimento de verdad',s:[['acs','Watch molecules move, then test it yourself','Mira cómo se mueven las moléculas y luego compruébalo tú'],['snacks','Build a mini museum exhibit at home','Construye una mini exhibición de museo en casa'],['phet','Mix chemicals safely in a simulation','Mezcla sustancias químicas sin riesgo en una simulación']]},
+ {t:'code',h:'Code something that moves',hE:'Programa algo que se mueva',s:[['scratch','Make your first game','Crea tu primer juego'],['rpi','Move up to Python projects','Pasa a proyectos en Python'],['wokwi','Wire up a virtual Arduino','Conecta un Arduino virtual']]}
+];
+const byId=Object.fromEntries(R.map(r=>[r.id,r]));
+const nt=()=>`<span aria-hidden="true"> &#8599;</span><span class="sr">${u('nt')}</span>`;
+const starSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+let saved=new Set(),list=R;
+try{saved=new Set(JSON.parse(localStorage.getItem('stemlab-saved')||'[]').filter(id=>byId[id]))}catch(e){}
+const st={topic:'all',age:'all',q:'',onlySaved:false,es:false};
+const $=s=>document.querySelector(s);
+/* Counting: aggregate, cookieless, no personal data. Sends nothing unless STEMLAB_GC is set. */
+const GC=(window.STEMLAB_GC||'').trim().replace(/[^a-z0-9-]/gi,'');
+const gq=[];
+function track(name){if(!GC)return;const ev={path:String(name).toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+/,''),event:true};if(window.goatcounter&&window.goatcounter.count){try{window.goatcounter.count(ev)}catch(e){}}else gq.push(ev)}
+if(GC){const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';sc.onload=()=>{const t=setInterval(()=>{if(window.goatcounter&&window.goatcounter.count){clearInterval(t);while(gq.length){try{window.goatcounter.count(gq.shift())}catch(e){}}}},300);setTimeout(()=>clearInterval(t),10000)};document.head.appendChild(sc);const pn=document.getElementById('privacyNote');if(pn)pn.hidden=false}
+const ageTxt=a=>a.length>1?u('a16'):a[0]===12?u('a12'):u('a14');
+
+function missions(){
+  $('#mgrid').innerHTML=M.map(m=>`<div class="mission" style="--c:${T[m.t].c}"><h3>${L(m,'h')}</h3><ol>${m.s.map(([id,txt,txtE])=>`<li><a href="#r-${id}" data-jump="${id}"><b>${L(byId[id],'n')}</b><span>${ES()?txtE:txt}</span></a></li>`).join('')}</ol>${m.t==='make'?`<p class="mnote">${u('p3d')} <a href="#find-3d" data-ev="find3d-mission">${u('p3dL')}</a></p>`:''}</div>`).join('');
+}
+function chips(){
+  const cur=st.onlySaved?'saved':st.age;
+  document.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',st.topic===b.dataset.topic));
+  document.querySelectorAll('[data-age]').forEach(b=>b.setAttribute('aria-pressed',cur===b.dataset.age));
+  document.querySelectorAll('.estog').forEach(b=>b.setAttribute('aria-pressed',st.es));
+  try{fsync()}catch(e){}
+  $('#nSaved').textContent=saved.size;
+}
+function card(r){
+  const btns=r.links?r.links.map(([l,x])=>`<a class="go alt" href="${x}" target="_blank" rel="noopener" data-ev="res-${r.id}-${l}">${l}${nt()}</a>`).join(''):`<a class="go" href="${r.u}" target="_blank" rel="noopener" data-ev="res-${r.id}">${u('open')}${L(r,'s')||L(r,'n')}${nt()}</a>`;
+  const on=saved.has(r.id),nm=L(r,'n');
+  const esB=r.esU?`<a class="go alt" href="${r.esU}" target="_blank" rel="noopener" lang="es" hreflang="es" data-ev="res-es-${r.id}">${u('esBtn')}${nt()}</a>`:'';
+  const meta=[`<span class="sq" aria-hidden="true"></span>${L(T[r.t],'name')}`,ageTxt(r.a),...r.tags.map(tg),...(r.es?[`<b lang="es">${u('esTag')}</b>`]:[])].map(v=>`<span>${v}</span>`).join(' · ');
+  return `<article class="res" id="r-${r.id}" tabindex="-1" aria-labelledby="h-${r.id}" style="--c:${T[r.t].c}"><div class="rn"><h3 id="h-${r.id}">${nm}</h3><p class="by">${L(r,'by')}</p></div><div class="rd"><p>${L(r,'d')}</p><p class="meta">${meta}</p></div><div class="ra">${btns}${esB}<button type="button" class="star" data-star="${r.id}" aria-pressed="${on}" aria-label="${u('save')}${nm}" title="${u('saveT')}">${starSvg}</button></div></article>`;
+}
+function render(){
+  const q=st.q.trim().toLowerCase();
+  list=R.filter(r=>(st.topic==='all'||r.t===st.topic)&&(!st.es||r.es)&&(st.age==='all'||r.a.includes(+st.age))&&(!st.onlySaved||saved.has(r.id))&&(!q||[r.n,r.nE,r.by,r.d,r.dE,r.k,T[r.t].name,T[r.t].nameE,...r.tags,...r.tags.map(x=>TAG_ES[x]),...(r.links||[]).map(x=>x[0])].join(' ').toLowerCase().includes(q)));
+  $('#cards').innerHTML=list.map(card).join('');
+  $('#count').textContent=u('showing')(list.length,R.length);
+  const e=$('#empty');
+  if(list.length){e.hidden=true}else{e.hidden=false;e.innerHTML=st.onlySaved&&!saved.size?`${u('emptySaved')}<br><button type="button" class="chip" data-reset>${u('showAll')}</button>`:`${u('emptyQ')}<br><button type="button" class="chip" data-reset>${u('clear')}</button>`}
+  const names=[...saved].map(id=>byId[id]&&L(byId[id],'n')).filter(Boolean);
+  $('#savedSummary').textContent=names.length?u('saved')(names.length,names.join(', ')):u('noneSaved');
+  chips();
+}
+function fsync(){const nx=(xs.int!=='all')+(xs.where!=='all')+(xs.age!=='all')+(st.es?1:0),nr=(st.topic!=='all')+((st.age!=='all'||st.onlySaved)?1:0)+(st.es?1:0);const a=$('#xfcount'),b=$('#rfcount');if(a)a.textContent=nx?' ('+nx+')':'';if(b)b.textContent=nr?' ('+nr+')':''}
+function fopen(btn,open){btn.setAttribute('aria-expanded',open);const p=document.getElementById(btn.getAttribute('aria-controls'));if(p)p.hidden=!open}
+function reset(){st.topic='all';st.age='all';st.q='';st.onlySaved=false;st.es=false;$('#q').value='';render();xrender()}
+function show(id){const el=document.getElementById('r-'+id);if(!el)return;document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}
+
+/* ---------- Experiment library ---------- */
+const S={
+  chem:{name:'Chemistry',nameE:'Química',c:'#e93d8f',d:'#c72a75',g:T.chem.g},
+  bio:{name:'Biology',nameE:'Biología',c:'#2f9e44',d:'#237a34',g:'<path d="M6 20C6 10 12 5 21 5c0 9-5 15-15 15z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 20l9-9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'},
+  phys:{name:'Physics',nameE:'Física',c:'#e09a00',d:'#946600',g:'<path d="M15 3L6 15h6l-2 8 9-12h-6z" fill="#fff"/>'},
+  eng:{name:'Engineering',nameE:'Ingeniería',c:'#ff5b3a',d:'#d13f1f',g:T.build.g},
+  space:{name:'Earth & space',nameE:'Tierra y espacio',c:'#2747d9',d:'#2747d9',g:'<circle cx="13" cy="13" r="6" fill="#fff"/><ellipse cx="13" cy="13" rx="11" ry="3.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-20 13 13)"/>'}
+};
+const W={home:['At home','En casa'],out:['Outdoors','Al aire libre'],virt:['On a computer','En la computadora'],phone:['With a phone','Con el teléfono']};
+const wn=k=>W[k][ES()?1:0];
+const COST={Free:'Gratis','Household stuff':'Cosas de casa','A few supplies':'Algunos materiales'};
+/* Interests: the main way to browse experiments. Each experiment has 1-2 in its i field. */
+const I={
+  space:{name:'Space & rockets',nameE:'Espacio y cohetes',c:'#2747d9'},
+  flight:{name:'Flight & forces',nameE:'Vuelo y fuerzas',c:'#12a5b8'},
+  elec:{name:'Electricity & gadgets',nameE:'Electricidad y aparatos',c:'#e09a00'},
+  kitchen:{name:'Kitchen chemistry',nameE:'Química en la cocina',c:'#e93d8f'},
+  body:{name:'DNA & the body',nameE:'El ADN y el cuerpo',c:'#8a4fd8'},
+  nature:{name:'Nature & weather',nameE:'Naturaleza y clima',c:'#2f9e44'},
+  build:{name:'Build challenges',nameE:'Retos de construcción',c:'#ff5b3a'},
+  print:{name:'3D printing & code',nameE:'Impresión 3D y código',c:'#4a5072'}
+};
+const E=[
+ {id:'penny',s:'chem',i:['elec','kitchen'],n:'Penny battery',nE:'Batería de monedas',h:'Stack coins and vinegar-soaked card to make a battery that lights an LED.',hE:'Apila monedas y cartón empapado en vinagre para hacer una batería que encienda un LED.',w:'home',t:'45 min',c:'A few supplies',l:2,sf:'g',a:[12,14],m:'Post-1982 US pennies, sandpaper, thick card, salt, vinegar, an LED, tape',mE:'Monedas de un centavo de EE. UU. posteriores a 1982, lija, cartón grueso, sal, vinagre, un LED, cinta',src:'Exploratorium Science Snacks',u:'https://www.exploratorium.edu/snacks/penny-battery',note:'Coins from other countries won\'t do the same job. Newer US pennies are zinc under a thin copper skin, and sanding one side exposes the zinc.',noteE:'Las monedas de otros países no sirven igual. Los centavos de EE. UU. más nuevos son de zinc con una capa delgada de cobre, y al lijar un lado queda el zinc al descubierto.',k:'electricity circuit battery electricidad pila'},
+ {id:'cabbage',s:'chem',i:['kitchen'],n:'Red cabbage pH detector',nE:'Detector de pH con col morada',h:'Turn red cabbage into a colour-changing indicator, then test drinks and cleaners to sort acids from bases.',hE:'Convierte la col morada en un indicador que cambia de color y prueba bebidas y limpiadores para separar los ácidos de las bases.',w:'home',t:'45 min',c:'Household stuff',l:1,sf:'a',a:[12],m:'Red cabbage, a zip bag, water, small clear cups, a dropper or straw, and liquids to test such as vinegar, juice, milk and baking soda in water',mE:'Col morada (repollo morado), una bolsa con cierre, agua, vasitos transparentes, un gotero o popote, y líquidos para probar como vinagre, jugo, leche y bicarbonato disuelto en agua',src:'American Chemical Society',srcE:'Sociedad Americana de Química (ACS)',u:'https://www.acs.org/content/dam/acsorg/education/outreach/activities/red-cabbage-indicator/red-cabbage-indicator-home.pdf',note:'Opens a printable PDF. Never drink what you test, and leave bleach out of it.',noteE:'Se abre un PDF para imprimir. Nunca te tomes lo que pruebes y no uses cloro.',k:'ph acid base indicator cabbage ácido base indicador col repollo'},
+ {id:'phlab',s:'chem',i:['kitchen'],n:'pH lab without the mess',nE:'Laboratorio de pH sin desorden',h:'Test coffee, spit, soap and more in a virtual lab, then add water and see how dilution changes the pH.',hE:'Prueba café, saliva, jabón y más en un laboratorio virtual, y luego agrega agua para ver cómo la dilución cambia el pH.',w:'virt',t:'20 min',c:'Free',l:1,sf:'g',a:[12,14],es:1,esU:'https://phet.colorado.edu/es/simulations/ph-scale',m:'A computer or tablet',mE:'Una computadora o tableta',src:'PhET Simulations',srcE:'Simulaciones PhET',u:'https://phet.colorado.edu/en/simulations/ph-scale',k:'ph acid base simulation ácido simulación'},
+ {id:'oobleck',s:'chem',i:['kitchen'],n:'Oobleck: liquid or solid?',nE:'Oobleck: ¿líquido o sólido?',h:'Mix cornflour and water into a goo that goes hard when you punch it and runny when you are gentle, then find out why.',hE:'Mezcla fécula de maíz y agua para crear una masa que se pone dura si la golpeas y escurre si la tocas suave, y descubre por qué.',w:'home',t:'30 min',c:'Household stuff',l:1,sf:'g',a:[12,14],m:'Cornflour (cornstarch), water, a bowl, a cup, a fork, a dropper; food colouring is optional',mE:'Fécula de maíz (maicena), agua, un tazón, un vaso, un tenedor, un gotero; el colorante es opcional',src:'Science Buddies',u:'https://www.sciencebuddies.org/stem-activities/oobleck-colloid',note:'Put it in the bin when you finish, not down the sink: it can block the pipes.',noteE:'Cuando termines, tíralo a la basura y no al fregadero: puede tapar la tubería.',k:'oobleck non-newtonian slime colloid fluid fluido no newtoniano coloide'},
+ {id:'toothpaste',s:'chem',i:['kitchen'],n:'Elephant toothpaste',nE:'Pasta de dientes de elefante',h:'Use yeast to speed up the breakdown of hydrogen peroxide and watch a tower of oxygen foam burst out of a bottle.',hE:'Usa levadura para acelerar la descomposición del agua oxigenada y mira cómo sale de una botella una torre de espuma llena de oxígeno.',w:'home',t:'20 min',c:'A few supplies',l:1,sf:'a',a:[12,14],m:'3% hydrogen peroxide from a pharmacy, dry yeast, warm water, dish soap, a plastic bottle, a tray, safety glasses',mE:'Agua oxigenada al 3 % de la farmacia, levadura seca, agua tibia, jabón para platos, una botella de plástico, una charola y gafas de seguridad',src:'Science Buddies',u:'https://www.sciencebuddies.org/stem-activities/elephant-toothpaste',note:'Goggles on, because peroxide stings eyes. Stick to 3% peroxide; stronger kinds are for labs only.',noteE:'Ponte gafas, porque el agua oxigenada irrita los ojos. Usa solo la del 3 %; las más concentradas son solo para laboratorios.',k:'reaction catalyst enzyme foam oxygen peroxide reacción catalizador espuma oxígeno'},
+ {id:'icing',s:'eng',i:['print','kitchen'],n:'3D print with icing, no 3D printer needed',nE:'Imprime en 3D con glaseado, sin impresora 3D',h:'Be the 3D printer: pipe royal icing layer by layer and learn how additive manufacturing builds real objects.',hE:'Sé tú la impresora 3D: aplica glaseado capa por capa y aprende cómo la fabricación aditiva construye objetos reales.',w:'home',t:'30 min',c:'Household stuff',l:1,sf:'g',a:[12],m:'Powdered sugar, an egg white or egg white powder, a mixer, a zip bag with one corner snipped off, food colouring, a plate',mE:'Azúcar glas, una clara de huevo o clara en polvo, una batidora, una bolsa con cierre con una esquina cortada, colorante, un plato',src:'Science Buddies',u:'https://www.sciencebuddies.org/stem-activities/3d-print-with-icing',note:'Your prints need a day or two to harden. Use pasteurised egg white if you want to eat them.',noteE:'Tus figuras tardan uno o dos días en endurecerse. Usa clara pasteurizada si te las quieres comer.',k:'3d printing additive layers impresión 3d capas aditiva'},
+ {id:'dna',s:'bio',i:['body','kitchen'],n:'Extract DNA from peas',nE:'Extrae ADN de chícharos',h:'Pull real strands of DNA out of split peas using kitchen ingredients.',hE:'Saca hebras reales de ADN de chícharos (guisantes) secos usando ingredientes de cocina.',w:'home',t:'45 min',c:'Household stuff',l:2,sf:'a',a:[12,14],m:'Split peas, salt, cold water, blender, strainer, dish soap, meat tenderiser or pineapple juice, rubbing alcohol',mE:'Chícharos secos partidos, sal, agua fría, licuadora, colador, jabón para platos, ablandador de carne o jugo de piña, alcohol isopropílico',src:'Learn.Genetics, University of Utah',srcE:'Learn.Genetics, Universidad de Utah',u:'https://learn.genetics.utah.edu/content/labs/extraction/howto/',note:'Rubbing alcohol is flammable, so keep it away from heat. Use only plant or food sources.',noteE:'El alcohol es inflamable: mantenlo lejos del calor. Usa solo plantas o alimentos.',k:'dna genetics adn genética'},
+ {id:'gel',s:'bio',i:['body'],n:'Run a virtual gel electrophoresis',nE:'Haz una electroforesis en gel virtual',h:'Sort and measure DNA strands the way real genetics labs do.',hE:'Separa y mide hebras de ADN como lo hacen los laboratorios de genética.',w:'virt',t:'20 min',c:'Free',l:2,sf:'g',a:[14],m:'A computer',mE:'Una computadora',src:'Learn.Genetics, University of Utah',srcE:'Learn.Genetics, Universidad de Utah',u:'https://learn.genetics.utah.edu/content/labs/gel/',k:'dna genetics virtual lab adn'},
+ {id:'blindspot',s:'bio',i:['body'],n:'Find your blind spot',nE:'Encuentra tu punto ciego',h:'Make a dot vanish in front of your eyes, then find out why every eye has a patch where it sees nothing and how your brain hides it.',hE:'Haz que un punto desaparezca frente a tus ojos y descubre por qué cada ojo tiene una zona donde no ve nada y cómo tu cerebro la esconde.',w:'home',t:'15 min',c:'Household stuff',l:1,sf:'g',a:[12,14],m:'An index card or stiff paper and a black marker; a ruler and a partner are optional',mE:'Una tarjeta o papel grueso y un marcador negro; una regla y un compañero son opcionales',src:'Exploratorium Science Snacks',u:'https://www.exploratorium.edu/snacks/blind-spot',k:'eye vision brain optic nerve illusion ojo visión cerebro nervio óptico ilusión'},
+ {id:'miniscope',s:'bio',i:['nature','elec'],n:'Turn your phone into a microscope',nE:'Convierte tu teléfono en microscopio',h:'Stick a tiny lens on your phone camera, photograph things up close and work out how big they really are.',hE:'Pega una lente diminuta en la cámara de tu teléfono, fotografía cosas de muy cerca y calcula qué tan grandes son en realidad.',w:'phone',t:'30 min',c:'A few supplies',l:2,sf:'a',a:[12,14],es:1,esU:'https://www.exploratorium.edu/es/snacks/miniscopio-para-tel%C3%A9fono-celular',m:'A phone with a camera, poster putty, a small lens (6 to 8 mm) from an old laser pointer, small things to look at',mE:'Un teléfono con cámara, masilla adhesiva, una lente pequeña (de 6 a 8 mm) de un apuntador láser viejo y cositas para observar',src:'Exploratorium Science Snacks',srcE:'Exploratorium, Bocadillos científicos',u:'https://www.exploratorium.edu/snacks/cell-phone-miniscope',note:'Ask an adult to take the lens out of a broken laser pointer. Never look into a working laser.',noteE:'Pide a un adulto que saque la lente de un apuntador láser descompuesto. Nunca mires hacia un láser encendido.',k:'microscope lens magnify camera microscopio lente aumento cámara'},
+ {id:'bioblitz',s:'bio',i:['nature'],n:'Backyard bioblitz',nE:'Bioblitz en tu patio',h:'Photograph every living thing you can find in an hour and get help identifying them.',hE:'Fotografía todos los seres vivos que encuentres en una hora y recibe ayuda para identificarlos.',w:'out',t:'1 hour',c:'Free',l:1,sf:'g',a:[12,14],m:'A phone with iNaturalist (13+) or Seek (any age)',mE:'Un teléfono con iNaturalist (13+) o Seek (cualquier edad)',src:'iNaturalist',u:'https://www.inaturalist.org',note:'Under 13? Use the Seek app, or ask a parent to give permission on iNaturalist.',noteE:'¿Tienes menos de 13 años? Usa la app Seek o pide a tu padre o madre que dé permiso en iNaturalist.',k:'nature plants animals insects citizen science naturaleza plantas animales'},
+ {id:'clouds',s:'space',i:['nature','space'],n:'Spot clouds for NASA',nE:'Observa nubes para la NASA',h:'Photograph the sky and compare your clouds with what NASA\'s satellites saw.',hE:'Fotografía el cielo y compara tus nubes con lo que vieron los satélites de la NASA.',w:'out',t:'15 min',c:'Free',l:1,sf:'g',a:[12,14],m:'A phone with the free GLOBE Observer app',mE:'Un teléfono con la app gratuita GLOBE Observer',src:'NASA GLOBE Observer',u:'https://observer.globe.gov/do-globe-observer',note:'Needs a free account. Under 13? Do it with a parent.',noteE:'Necesita una cuenta gratuita. ¿Tienes menos de 13 años? Hazlo con tu padre o madre.',k:'weather clouds citizen science satellite clima nubes'},
+ {id:'filter',s:'eng',i:['build','nature'],n:'Build a water filter',nE:'Construye un filtro de agua',h:'Layer sand, gravel, cotton and charcoal in a cut bottle and test how well it cleans dirty water, like engineers do for the space station.',hE:'Pon capas de arena, grava, algodón y carbón en una botella cortada y prueba qué tan bien limpia el agua sucia, como hacen los ingenieros para la estación espacial.',w:'home',t:'1 to 2 hours',c:'A few supplies',l:2,sf:'a',a:[12,14],m:'Two plastic bottles, scissors, cloth, rubber bands, and filter layers such as cotton balls, coffee filters, aquarium gravel, play sand and activated carbon; pH strips are optional',mE:'Dos botellas de plástico, tijeras, tela, ligas y capas filtrantes como bolitas de algodón, filtros de café, grava de acuario, arena y carbón activado; las tiras de pH son opcionales',src:'NASA JPL Education',u:'https://www.jpl.nasa.gov/edu/resources/lesson-plan/water-filtration-challenge/',note:'Ask an adult to help cut the bottles. Filtered water is still not safe to drink.',noteE:'Pide a un adulto que te ayude a cortar las botellas. El agua filtrada sigue sin ser segura para beber.',k:'water environment space station agua medio ambiente estación espacial'},
+ {id:'gravity',s:'phys',i:['flight'],n:'Measure gravity with your phone',nE:'Mide la gravedad con tu teléfono',h:'Swing your phone as a pendulum and let its gyroscope work out the pull of Earth\'s gravity.',hE:'Balancea tu teléfono como un péndulo y deja que su giroscopio calcule la fuerza de gravedad de la Tierra.',w:'phone',t:'30 min',c:'Free',l:3,sf:'g',a:[14],m:'A phone with the free phyphox app, string, a cardboard tube and a rubber band to hold the phone, a tape measure',mE:'Un teléfono con la app gratuita phyphox, un cordón, un tubo de cartón y una liga para sujetar el teléfono, una cinta métrica',src:'phyphox, RWTH Aachen University',srcE:'phyphox, Universidad RWTH Aachen',u:'https://phyphox.org/wiki/index.php/Experiment:_Pendulum',note:'Tie the phone on firmly, put something soft underneath and keep the swings small for an accurate result.',noteE:'Amarra bien el teléfono, pon algo blando debajo y haz balanceos pequeños para un resultado preciso.',k:'pendulum gravity sensor data péndulo gravedad'},
+ {id:'circuits',s:'phys',i:['elec'],n:'Build circuits without buying parts',nE:'Construye circuitos sin comprar piezas',h:'Wire up batteries, bulbs and switches and see the current flow.',hE:'Conecta pilas, focos e interruptores y observa cómo fluye la corriente.',w:'virt',t:'30 min',c:'Free',l:1,sf:'g',a:[12,14],es:1,esU:'https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc',m:'A computer or tablet',mE:'Una computadora o tableta',src:'PhET Simulations',srcE:'Simulaciones PhET',u:'https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc',k:'electricity circuit simulation electricidad circuito'},
+ {id:'motor',s:'phys',i:['elec'],n:'Build the simplest electric motor',nE:'Construye el motor eléctrico más sencillo',h:'Make a copper wire spin around a battery using just a magnet, and discover the push between electric current and magnetism.',hE:'Haz girar un alambre de cobre alrededor de una pila con solo un imán y descubre el empuje entre la corriente eléctrica y el magnetismo.',w:'home',t:'30 min',c:'A few supplies',l:2,sf:'a',a:[12,14],m:'An AA battery, a strong neodymium magnet, bare copper wire, a small metal nut, pliers',mE:'Una pila AA, un imán fuerte de neodimio, alambre de cobre sin forro, una tuerca pequeña de metal, pinzas',src:'The Naked Scientists',u:'https://www.thenakedscientists.com/get-naked/experiments/simple-motor-homopolar-motor',note:'The wire short-circuits the battery and gets hot, so connect it for only a few seconds at a time. Keep strong magnets away from phones and small children.',noteE:'El alambre pone la pila en cortocircuito y se calienta, así que conéctalo solo unos segundos cada vez. Mantén los imanes fuertes lejos de los teléfonos y de los niños pequeños.',k:'motor magnet electromagnetism homopolar imán electromagnetismo'},
+ {id:'projectile',s:'phys',i:['flight'],n:'Fire a virtual cannon',nE:'Dispara un cañón virtual',h:'Change the angle, speed and air resistance and predict where the shot lands.',hE:'Cambia el ángulo, la velocidad y la resistencia del aire y predice dónde caerá el disparo.',w:'virt',t:'20 min',c:'Free',l:2,sf:'g',a:[12,14],es:1,esU:'https://phet.colorado.edu/es/simulations/projectile-motion',m:'A computer or tablet',mE:'Una computadora o tableta',src:'PhET Simulations',srcE:'Simulaciones PhET',u:'https://phet.colorado.edu/en/simulations/projectile-motion',k:'forces motion simulation fuerzas movimiento'},
+ {id:'wingless',s:'phys',i:['flight'],n:'Fly a paper plane with no wings',nE:'Haz volar un avión de papel sin alas',h:'Build a strange hoop glider, then test changes to work out which forces keep it in the air.',hE:'Construye un planeador extraño hecho de aros y prueba cambios para descubrir qué fuerzas lo mantienen en el aire.',w:'home',t:'20 min',c:'Household stuff',l:1,sf:'g',a:[12],es:1,esU:'https://www.fi.edu/en/science-and-education/science-recipes/avion-de-papel-sin-alas',m:'Stiff paper, tape, scissors, a straw',mE:'Papel grueso, cinta, tijeras, un popote',src:'The Franklin Institute',u:'https://www.fi.edu/en/science-and-education/science-recipes/can-you-fly-paper-airplane-no-wings',k:'flight air plane glider lift vuelo avión planeador'},
+ {id:'heli',s:'eng',i:['space','flight'],n:'Paper Mars helicopter',nE:'Helicóptero de papel para Marte',h:'Build a paper helicopter, count its spins, then improve the design the way NASA engineers did for the thin air on Mars.',hE:'Construye un helicóptero de papel, cuenta sus vueltas y mejora el diseño como lo hicieron los ingenieros de la NASA para el aire tan delgado de Marte.',w:'home',t:'30 min',c:'Household stuff',l:1,sf:'g',a:[12],m:'Paper or the printable template, scissors, a tape measure; a phone for slow-motion video is optional',mE:'Papel o la plantilla para imprimir, tijeras, una cinta métrica; un teléfono para grabar en cámara lenta es opcional',src:'NASA JPL Education',u:'https://www.jpl.nasa.gov/edu/resources/project/make-a-paper-mars-helicopter-2/',note:'The video on the page has Spanish subtitles in its settings.',noteE:'El video de la página tiene subtítulos en español en su configuración.',k:'mars flight helicopter ingenuity vuelo helicóptero marte'},
+ {id:'rockets',s:'eng',i:['space','flight'],n:'Launch stomp rockets',nE:'Lanza cohetes de pisotón',h:'Build paper rockets, blast them off with a stomp launcher and use angle trackers to work out how high they flew.',hE:'Construye cohetes de papel, lánzalos con un lanzador de pisotón y usa medidores de ángulo para calcular qué altura alcanzaron.',w:'out',t:'1 to 2 hours',c:'A few supplies',l:2,sf:'a',a:[12,14],m:'Paper, tape, PVC pipe pieces and an empty 2-litre bottle for the launcher, card, string and a protractor for the altitude tracker',mE:'Papel, cinta, tubos de PVC y una botella vacía de 2 litros para el lanzador, cartulina, hilo y un transportador para el medidor de altura',src:'NASA JPL Education',u:'https://www.jpl.nasa.gov/edu/resources/lesson-plan/stomp-rockets/',note:'Launch in a big open space and never aim a rocket at anyone.',noteE:'Lanza en un espacio abierto y grande, y nunca apuntes un cohete hacia alguien.',k:'rocket launch maths altitude cohete lanzamiento matemáticas altura'},
+ {id:'rover',s:'eng',i:['space','build'],n:'Rubber-band-powered rover',nE:'Róver impulsado con ligas',h:'Build a cardboard rover that scrambles across the room, then test and improve it like NASA\'s rover engineers.',hE:'Construye un róver de cartón que corra por la habitación y pruébalo y mejóralo como los ingenieros de róveres de la NASA.',w:'home',t:'1 hour',c:'Household stuff',l:2,sf:'g',a:[12,14],m:'Corrugated cardboard, a pencil, two rubber bands, a straw, two hard mints with holes, tape, scissors',mE:'Cartón corrugado, un lápiz, dos ligas, un popote, dos caramelos de menta duros con agujero, cinta, tijeras',src:'NASA JPL Education',u:'https://www.jpl.nasa.gov/edu/resources/lesson-plan/make-a-cardboard-rover/',k:'moon mars space car energy friction luna marte espacio energía fricción'},
+ {id:'hovercraft',s:'eng',i:['build','flight'],n:'CD hovercraft',nE:'Aerodeslizador con un CD',h:'Glue a bottle spout onto an old CD, add a balloon and glide on a cushion of air while you test Newton\'s laws.',hE:'Pega la tapa de una botella a un CD viejo, agrega un globo y deslízate sobre un colchón de aire mientras pruebas las leyes de Newton.',w:'home',t:'45 min',c:'A few supplies',l:1,sf:'a',a:[12],m:'An old CD, a pop-up sports bottle cap, a balloon, a low-temperature glue gun, a stopwatch',mE:'Un CD viejo, una tapa deportiva de botella, un globo, una pistola de silicón de baja temperatura, un cronómetro',src:'NASA JPL Education',u:'https://www.jpl.nasa.gov/edu/resources/lesson-plan/hovering-on-a-cushion-of-air/',note:'Ask an adult to help with the glue gun.',noteE:'Pide a un adulto que te ayude con la pistola de silicón.',k:'hovercraft friction newton air aerodeslizador fricción aire'},
+ {id:'coaster',s:'phys',i:['build','flight'],n:'Paper roller coaster',nE:'Montaña rusa de papel',h:'Build a marble roller coaster from card and tape, and use energy to explain why some loops and hills work and others fail.',hE:'Construye una montaña rusa para canicas con cartulina y cinta, y usa la energía para explicar por qué algunas curvas y subidas funcionan y otras no.',w:'home',t:'1 hour',c:'Household stuff',l:2,sf:'g',a:[12,14],m:'Printed card templates, tape, scissors, marbles, a cardboard base',mE:'Plantillas impresas en cartulina, cinta, tijeras, canicas, una base de cartón',src:'Science Buddies',u:'https://www.sciencebuddies.org/stem-activities/paper-roller-coaster',note:'The page also has the template and a video in Spanish.',noteE:'La página también tiene la plantilla y un video en español.',k:'roller coaster energy potential kinetic friction montaña rusa energía potencial cinética'},
+ {id:'snowflake',s:'eng',i:['print'],n:'Design and 3D print a snowflake',nE:'Diseña e imprime en 3D un copo de nieve',h:'Design a snowflake in free software, then 3D print it if you have a 3D printer.',hE:'Diseña un copo de nieve con software gratuito y luego imprímelo en 3D si tienes una impresora 3D.',w:'virt',t:'1 hour',c:'Free',l:2,sf:'g',a:[12,14],m:'A computer with Tinkercad; a 3D printer is optional',mE:'Una computadora con Tinkercad; la impresora 3D es opcional',src:'Science Buddies',u:'https://www.sciencebuddies.org/stem-activities/design-3D-print-snowflake',k:'3d printing tinkercad cad impresión'},
+ {id:'scratchmars',s:'eng',i:['print','space'],n:'Code a Mars rover game',nE:'Programa un juego de róver en Marte',h:'Learn about the surface of Mars, then build a Scratch game where you plan and drive a rover mission.',hE:'Aprende sobre la superficie de Marte y luego crea un juego en Scratch donde planeas y manejas una misión con un róver.',w:'virt',t:'1 to 2 hours',c:'Free',l:2,sf:'g',a:[12],m:'A computer and a free Scratch account',mE:'Una computadora y una cuenta gratuita de Scratch',src:'NASA JPL Education',u:'https://www.jpl.nasa.gov/edu/resources/lesson-plan/explore-mars-with-scratch/',note:'Under 13? Ask a parent before you make a Scratch account.',noteE:'¿Tienes menos de 13 años? Pregunta a tu padre o madre antes de crear una cuenta de Scratch.',k:'scratch coding game mars rover programación juego marte'},
+ {id:'orbits',s:'space',i:['space'],n:'Play with gravity and orbits',nE:'Juega con la gravedad y las órbitas',h:'Change the masses of the Sun, Earth and Moon, switch gravity off, and see what happens to their orbits.',hE:'Cambia la masa del Sol, la Tierra y la Luna, apaga la gravedad y mira qué les pasa a sus órbitas.',w:'virt',t:'20 min',c:'Free',l:1,sf:'g',a:[12,14],es:1,esU:'https://phet.colorado.edu/es/simulations/gravity-and-orbits',m:'A computer or tablet',mE:'Una computadora o tableta',src:'PhET Simulations',srcE:'Simulaciones PhET',u:'https://phet.colorado.edu/en/simulations/gravity-and-orbits',k:'gravity orbit planets moon sun simulation gravedad órbita planetas luna sol simulación'},
+ {id:'planets',s:'space',i:['space'],n:'Find the planets tonight',nE:'Encuentra los planetas esta noche',h:'Check which planets and constellations are up where you live, then go and spot them.',hE:'Revisa qué planetas y constelaciones se ven desde donde vives y sal a encontrarlos.',w:'out',t:'30 min',c:'Free',l:1,sf:'a',a:[12,14],m:'Stellarium Web on any device, a clear night, binoculars if you have them',mE:'Stellarium Web en cualquier dispositivo, una noche despejada y binoculares si tienes',src:'Stellarium Web',u:'https://stellarium-web.org',note:'Go out with an adult after dark.',noteE:'Sal con un adulto cuando esté oscuro.',k:'astronomy stars night sky astronomía estrellas'},
+ {"id": "sdmotor", "s": "phys", "i": ["elec"], "n": "Stripped-down motor", "nE": "Motor eléctrico al desnudo", "h": "Build a working motor from a coil of wire, a magnet and a battery, with every part out in the open so you can see why it spins.", "hE": "Construye un motor que funciona con una bobina de alambre, un imán y una pila, con todas las piezas a la vista para entender por qué gira.", "w": "home", "t": "45 min", "c": "A few supplies", "l": 2, "sf": "g", "a": [12, 14], "m": "Enamelled copper wire, a D battery, two large paper clips, a ceramic magnet, a plastic cup, tape, sandpaper", "mE": "Alambre de cobre esmaltado, una pila tipo D, dos clips grandes, un imán de cerámica, un vaso de plástico, cinta y lija", "src": "Exploratorium Science Snacks", "srcE": "Exploratorium, Bocadillos científicos", "u": "https://www.exploratorium.edu/snacks/stripped-down-motor", "k": "motor magnet coil electromagnetism motor imán bobina electromagnetismo"},
+ {"id": "spectro", "s": "phys", "i": ["space", "elec"], "n": "CD spectroscope", "nE": "Espectroscopio con un CD", "h": "Use an old CD to split light into rainbows and compare the colours hiding inside different lamps.", "hE": "Usa un CD viejo para separar la luz en arcoíris y comparar los colores que esconden distintas lámparas.", "w": "home", "t": "45 min", "c": "Household stuff", "l": 2, "sf": "a", "a": [14], "m": "An old CD or DVD, a cardboard tube, aluminium foil, tape, scissors", "mE": "Un CD o DVD viejo, un tubo de cartón, papel aluminio, cinta y tijeras", "src": "Exploratorium Science Snacks", "srcE": "Exploratorium, Bocadillos científicos", "u": "https://www.exploratorium.edu/snacks/cd-spectroscope", "note": "Cutting the CD needs a saw or sharp knife, so an adult does that part. Never look at the Sun through it.", "noteE": "Para cortar el CD se necesita una sierra o un cúter, así que esa parte la hace un adulto. Nunca mires el Sol a través de él.", "k": "light spectrum rainbow astronomy stars luz espectro arcoíris astronomía estrellas"},
+ {"id": "electroscope", "s": "phys", "i": ["elec"], "n": "Build an electroscope", "nE": "Construye un electroscopio", "h": "Make strips of tape push each other apart and detect the invisible static charge on a comb or balloon.", "hE": "Haz que unas tiras de cinta se empujen entre sí y detecta la carga estática invisible de un peine o un globo.", "w": "home", "t": "30 min", "c": "Household stuff", "l": 1, "sf": "g", "a": [12, 14], "m": "Plastic cups, modelling clay, drinking straws, Scotch Magic tape, a plastic comb", "mE": "Vasos de plástico, plastilina, popotes (pajitas), cinta Scotch Magic y un peine de plástico", "src": "Exploratorium Science Snacks", "srcE": "Exploratorium, Bocadillos científicos", "u": "https://www.exploratorium.edu/snacks/electroscope", "k": "static electricity charge electrostática electricidad carga"},
+ {"id": "kazoo", "s": "phys", "i": ["build"], "n": "Sound sandwich kazoo", "nE": "Kazoo de sándwich sonoro", "h": "Build a buzzing instrument from craft sticks and rubber bands, change the pitch and work out why it changes.", "hE": "Construye un instrumento que zumba con palitos de madera y ligas, cambia el tono y descubre por qué cambia.", "w": "home", "t": "15 min", "c": "Household stuff", "l": 1, "sf": "g", "a": [12], "m": "Two jumbo craft sticks, a wide rubber band, two small rubber bands, a drinking straw", "mE": "Dos palitos de madera anchos, una liga ancha, dos ligas pequeñas y un popote", "src": "Exploratorium Science Snacks", "srcE": "Exploratorium, Bocadillos científicos", "u": "https://www.exploratorium.edu/snacks/sound-sandwich", "k": "sound vibration pitch music sonido vibración tono música"},
+ {"id": "diver", "s": "phys", "i": ["flight"], "n": "Condiment packet diver", "nE": "Buzo con sobre de salsa", "h": "Squeeze a bottle to make a ketchup packet sink and float back up, and find out how pressure changes buoyancy.", "hE": "Aprieta una botella para que un sobre de cátsup se hunda y vuelva a subir, y descubre cómo la presión cambia la flotación.", "w": "home", "t": "15 min", "c": "Household stuff", "l": 1, "sf": "g", "a": [12], "m": "A clear plastic bottle with a cap, water, a few condiment packets such as ketchup or soy sauce", "mE": "Una botella de plástico transparente con tapa, agua y algunos sobres de salsa, como cátsup o salsa de soya", "src": "Exploratorium Science Snacks", "srcE": "Exploratorium, Bocadillos científicos", "u": "https://www.exploratorium.edu/snacks/condiment-diver", "k": "buoyancy pressure density float sink flotación presión densidad"},
+ {"id": "solaroven", "s": "eng", "i": ["nature", "build"], "n": "Pizza box solar oven", "nE": "Horno solar con caja de pizza", "h": "Turn a pizza box into an oven that heats food with sunlight alone, then test what makes it hotter.", "hE": "Convierte una caja de pizza en un horno que calienta comida solo con la luz del sol y prueba qué lo hace calentar más.", "w": "out", "t": "1 hour", "c": "Household stuff", "l": 1, "sf": "a", "a": [12], "m": "A pizza box, aluminium foil, plastic wrap, black paper, tape; a thermometer if you have one", "mE": "Una caja de pizza, papel aluminio, plástico adherente, papel negro y cinta; un termómetro si tienes", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/solar-oven", "note": "It gets hot inside, so use oven gloves.", "noteE": "Se calienta por dentro, así que usa guantes de cocina.", "k": "solar energy heat sun cooking energía solar calor sol cocinar"},
+ {"id": "colordetective", "s": "chem", "i": ["kitchen"], "n": "Be a colour detective", "nE": "Detective de colores", "h": "Split marker ink into its hidden colours using paper and water, then use the pattern to work out which pen wrote a note.", "hE": "Separa la tinta de los marcadores en sus colores escondidos con papel y agua, y usa el patrón para descubrir qué pluma escribió una nota.", "w": "home", "t": "30 min", "c": "Household stuff", "l": 1, "sf": "g", "a": [12], "m": "Coffee filters or paper towel, washable markers, water, cups, a pencil", "mE": "Filtros de café o toallas de papel, marcadores lavables, agua, vasos y un lápiz", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/chromatography-be-a-color-detective", "k": "chromatography ink forensics crime cromatografía tinta forense"},
+ {"id": "leafcolors", "s": "bio", "i": ["nature", "kitchen"], "n": "Find the hidden colours in leaves", "nE": "Encuentra los colores escondidos de las hojas", "h": "Pull the pigments out of green leaves and separate them on paper to reveal the yellows and oranges that show up in autumn.", "hE": "Extrae los pigmentos de hojas verdes y sepáralos en papel para descubrir los amarillos y naranjas que aparecen en otoño.", "w": "home", "t": "1 to 2 days", "c": "A few supplies", "l": 2, "sf": "a", "a": [12, 14], "m": "Leaves, rubbing alcohol, small jars, coffee filters; the page has the full list", "mE": "Hojas, alcohol isopropílico, frascos pequeños y filtros de café; la página tiene la lista completa", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/leaf-chromatography", "note": "Rubbing alcohol is flammable: keep it away from flames and work with an adult.", "noteE": "El alcohol isopropílico es inflamable: mantenlo lejos del fuego y trabaja con un adulto.", "k": "chlorophyll pigments autumn photosynthesis clorofila pigmentos otoño fotosíntesis"},
+ {"id": "lungs", "s": "bio", "i": ["body"], "n": "Build a model lung", "nE": "Construye un modelo de pulmón", "h": "Use a bottle and balloons to see how your diaphragm pulls air into your lungs.", "hE": "Usa una botella y globos para ver cómo tu diafragma jala el aire hacia tus pulmones.", "w": "home", "t": "45 min", "c": "Household stuff", "l": 1, "sf": "g", "a": [12], "m": "A plastic bottle, two balloons, a straw, tape, scissors", "mE": "Una botella de plástico, dos globos, un popote, cinta y tijeras", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/lung-model", "k": "lungs breathing diaphragm pulmones respiración diafragma"},
+ {"id": "seismograph", "s": "space", "i": ["nature", "build"], "n": "Make your own seismograph", "nE": "Haz tu propio sismógrafo", "h": "Build a shake recorder from a box, a cup and a marker, then make your own mini earthquakes and read the squiggles.", "hE": "Construye un registrador de sacudidas con una caja, un vaso y un marcador, crea tus propios minisismos y lee los garabatos.", "w": "home", "t": "30 min", "c": "Household stuff", "l": 1, "sf": "g", "a": [12], "m": "A cardboard box, a paper cup, a marker, string, a long strip of paper, coins as weights", "mE": "Una caja de cartón, un vaso de papel, un marcador, hilo, una tira larga de papel y monedas como peso", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/make-a-seismograph", "k": "earthquake seismograph geology sismo terremoto sismógrafo geología"},
+ {"id": "epicenter", "s": "space", "i": ["nature"], "n": "Find where an earthquake started", "nE": "Encuentra dónde empezó un sismo", "h": "Use real seismometer readings from three stations to pinpoint the epicentre of an earthquake on a map.", "hE": "Usa lecturas reales de sismómetros de tres estaciones para ubicar en un mapa el epicentro de un sismo.", "w": "virt", "t": "1 hour", "c": "Free", "l": 3, "sf": "g", "a": [14], "m": "A computer, a printed map, a drawing compass and a ruler", "mE": "Una computadora, un mapa impreso, un compás y una regla", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/science-fair-projects/project-ideas/Geo_p018/geology/locating-the-epicenter-of-an-earthquake", "k": "earthquake epicenter seismology data triangulation map sismo epicentro sismología datos mapa"},
+ {"id": "catapult", "s": "eng", "i": ["build", "flight"], "n": "Popsicle stick catapult", "nE": "Catapulta de palitos de paleta", "h": "Build a mini catapult from craft sticks and rubber bands, then test how changing the arm changes how far things fly.", "hE": "Construye una minicatapulta con palitos y ligas, y prueba cómo cambiar el brazo cambia qué tan lejos vuelan las cosas.", "w": "home", "t": "20 min", "c": "Household stuff", "l": 1, "sf": "a", "a": [12], "m": "Craft sticks, rubber bands, a plastic spoon or bottle cap, mini marshmallows or pom-poms", "mE": "Palitos de paleta, ligas, una cuchara de plástico o una tapa de botella, y bombones pequeños o pompones", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/popsicle-stick-catapult", "note": "Aim away from faces and people.", "noteE": "No apuntes a la cara ni a otras personas.", "k": "catapult launch energy projectile catapulta lanzar energía proyectil"},
+ {"id": "trebuchet", "s": "eng", "i": ["build", "flight"], "n": "Build a mini trebuchet", "nE": "Construye un minitrebuchet", "h": "Build a trebuchet from pencils and tape and find out how a falling counterweight can fling a ball.", "hE": "Construye un trebuchet con lápices y cinta y descubre cómo un contrapeso que cae puede lanzar una pelota.", "w": "home", "t": "1 hour", "c": "Household stuff", "l": 2, "sf": "a", "a": [12, 14], "m": "Pencils, rubber bands, tape, string, a paper clip, a small cup, coins, a light ball", "mE": "Lápices, ligas, cinta, hilo, un clip, un vaso pequeño, monedas y una pelota ligera", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/pencil-trebuchet", "note": "Aim away from faces and people.", "noteE": "No apuntes a la cara ni a otras personas.", "k": "trebuchet counterweight lever medieval energy trebuchet contrapeso palanca energía"},
+ {"id": "kepler", "s": "space", "i": ["space"], "n": "Hunt for exoplanets with Kepler data", "nE": "Busca exoplanetas con datos del Kepler", "h": "Read real light curves from NASA's Kepler telescope and work out the size and orbit of planets around other stars.", "hE": "Lee curvas de luz reales del telescopio Kepler de la NASA y calcula el tamaño y la órbita de planetas que giran alrededor de otras estrellas.", "w": "virt", "t": "1 hour", "c": "Free", "l": 3, "sf": "g", "a": [14], "m": "A computer, the printable worksheet and a calculator", "mE": "Una computadora, la hoja de trabajo imprimible y una calculadora", "src": "NASA JPL Education", "srcE": "Educación de NASA JPL", "u": "https://www.jpl.nasa.gov/edu/resources/lesson-plan/exploring-exoplanets-with-kepler/", "k": "exoplanets kepler transit light curve astronomy data exoplanetas tránsito curva de luz astronomía datos"},
+ {"id": "soundspeed", "s": "phys", "i": ["elec"], "n": "Measure the speed of sound with two phones", "nE": "Mide la velocidad del sonido con dos teléfonos", "h": "Clap next to two phones placed metres apart and let them time the sound to work out how fast it travels.", "hE": "Aplaude junto a dos teléfonos separados varios metros y deja que midan el tiempo del sonido para calcular qué tan rápido viaja.", "w": "phone", "t": "30 min", "c": "Free", "l": 3, "sf": "g", "a": [14], "m": "Two phones with the free phyphox app, a tape measure, a friend", "mE": "Dos teléfonos con la app gratuita phyphox, una cinta métrica y un amigo", "src": "phyphox, RWTH Aachen University", "srcE": "phyphox, Universidad RWTH Aachen", "u": "https://phyphox.org/experiment/speed-of-sound/", "k": "sound speed acoustic timer phone sonido velocidad acústica cronómetro teléfono"},
+ {"id": "pcr", "s": "bio", "i": ["body"], "n": "Copy DNA in a virtual PCR lab", "nE": "Copia ADN en un laboratorio virtual de PCR", "h": "Run the machine that copies DNA millions of times, the same method used to detect viruses and solve crimes.", "hE": "Usa la máquina que copia el ADN millones de veces, el mismo método que se usa para detectar virus y resolver crímenes.", "w": "virt", "t": "20 min", "c": "Free", "l": 2, "sf": "g", "a": [14], "m": "A computer", "mE": "Una computadora", "src": "Learn.Genetics, University of Utah", "srcE": "Learn.Genetics, Universidad de Utah", "u": "https://learn.genetics.utah.edu/content/labs/pcr/", "k": "pcr dna genetics virus lab adn genética virus laboratorio"},
+ {"id": "stethoscope", "s": "bio", "i": ["body"], "n": "Make your own stethoscope", "nE": "Haz tu propio estetoscopio", "h": "Build a stethoscope from a funnel and a tube, listen to your heart, and see how exercise changes your heart rate.", "hE": "Construye un estetoscopio con un embudo y un tubo, escucha tu corazón y mira cómo cambia tu ritmo cardiaco con el ejercicio.", "w": "home", "t": "20 min", "c": "Household stuff", "l": 1, "sf": "g", "a": [12, 14], "m": "A funnel, a cardboard tube or plastic tubing, tape, a timer", "mE": "Un embudo, un tubo de cartón o una manguera de plástico, cinta y un cronómetro", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/make-stethoscope", "k": "heart stethoscope pulse sound doctor corazón estetoscopio pulso sonido"},
+ {"id": "reaction", "s": "bio", "i": ["body"], "n": "Measure your reaction time", "nE": "Mide tu tiempo de reacción", "h": "Catch a falling ruler, turn the distance into milliseconds, then test whether practice or distractions change it.", "hE": "Atrapa una regla que cae, convierte la distancia en milisegundos y prueba si la práctica o las distracciones lo cambian.", "w": "home", "t": "20 min", "c": "Household stuff", "l": 1, "sf": "g", "a": [12, 14], "m": "A ruler, a partner, paper and a pencil", "mE": "Una regla, un compañero, papel y lápiz", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/think-fast-measure-your-reaction-time", "k": "reaction time brain nerves reflex tiempo de reacción cerebro nervios reflejo"},
+ {"id": "iodineclock", "s": "chem", "i": ["kitchen"], "n": "Iodine clock reaction", "nE": "Reacción del reloj de yodo", "h": "Mix two clear liquids that suddenly turn dark blue, then change the amounts to control exactly when it happens.", "hE": "Mezcla dos líquidos transparentes que de pronto se vuelven azul oscuro y cambia las cantidades para controlar exactamente cuándo pasa.", "w": "home", "t": "1 hour", "c": "A few supplies", "l": 3, "sf": "a", "a": [14], "m": "Iodine tincture, vitamin C tablets, 3% hydrogen peroxide, liquid starch, measuring cups, clear cups", "mE": "Tintura de yodo, tabletas de vitamina C, agua oxigenada al 3 %, almidón líquido, tazas medidoras y vasos transparentes", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/science-fair-projects/project-ideas/Chem_p091/chemistry/iodine-clock-reaction-kinetics", "note": "Iodine stains and is harmful if swallowed. Wear gloves and goggles, with an adult nearby.", "noteE": "El yodo mancha y es dañino si se traga. Usa guantes y lentes de seguridad, con un adulto cerca.", "k": "reaction rate kinetics iodine starch vitamin c velocidad de reacción cinética yodo almidón"},
+ {"id": "paperrocket", "s": "space", "i": ["space", "flight"], "n": "Build a paper rocket", "nE": "Construye un cohete de papel", "h": "Roll a paper rocket, launch it with a puff through a straw and test which fins and nose cones fly farthest.", "hE": "Enrolla un cohete de papel, lánzalo soplando por un popote y prueba qué aletas y puntas vuelan más lejos.", "w": "home", "t": "30 min", "c": "Household stuff", "l": 1, "sf": "a", "a": [12], "m": "Paper, tape, scissors, a drinking straw, a pencil", "mE": "Papel, cinta, tijeras, un popote y un lápiz", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/paper-rocket", "note": "Aim away from faces and people.", "noteE": "No apuntes a la cara ni a otras personas.", "k": "rocket fins nose cone aerodynamics cohete aletas aerodinámica"},
+ {"id": "balloonrocket", "s": "phys", "i": ["space", "flight"], "n": "Two-stage balloon rocket", "nE": "Cohete de globos de dos etapas", "h": "Send two balloons along a string as rocket stages, the way real rockets drop empty fuel tanks to go farther.", "hE": "Lanza dos globos por un hilo como etapas de cohete, igual que los cohetes reales sueltan tanques vacíos para llegar más lejos.", "w": "home", "t": "1 hour", "c": "Household stuff", "l": 2, "sf": "g", "a": [12, 14], "m": "Long balloons, fishing line or string, straws, a paper cup, tape, clothes pegs", "mE": "Globos largos, hilo de pescar o cordón, popotes, un vaso de papel, cinta y pinzas para ropa", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/two-stage-balloon-rocket", "k": "rocket stages newton thrust balloon cohete etapas newton empuje globo"},
+ {"id": "crater", "s": "space", "i": ["space"], "n": "Make a moon crater", "nE": "Haz un cráter lunar", "h": "Drop rocks into flour and cocoa to make craters, then measure how size and drop height change the impact.", "hE": "Deja caer piedras en harina y cacao para hacer cráteres, y mide cómo el tamaño y la altura cambian el impacto.", "w": "home", "t": "45 min", "c": "Household stuff", "l": 1, "sf": "g", "a": [12], "m": "A deep tray, flour, cocoa powder, rocks of different sizes, a ruler", "mE": "Una charola honda, harina, cacao en polvo, piedras de distintos tamaños y una regla", "src": "NASA JPL Education", "srcE": "Educación de NASA JPL", "u": "https://www.jpl.nasa.gov/edu/resources/project/make-a-moon-crater/", "k": "moon crater impact asteroid luna cráter impacto asteroide"},
+ {"id": "folds", "s": "space", "i": ["nature"], "n": "Model how mountains fold", "nE": "Modela cómo se pliegan las montañas", "h": "Squeeze layers of playdough to see how rock bends into folds when tectonic plates push together.", "hE": "Aprieta capas de plastilina para ver cómo la roca se dobla en pliegues cuando las placas tectónicas chocan.", "w": "home", "t": "30 min", "c": "Household stuff", "l": 1, "sf": "g", "a": [12, 14], "m": "Playdough in several colours, a plastic knife, wax paper", "mE": "Plastilina de varios colores, un cuchillo de plástico y papel encerado", "src": "NASA JPL Education", "srcE": "Educación de NASA JPL", "u": "https://www.jpl.nasa.gov/edu/resources/lesson-plan/modeling-crustal-folds/", "k": "geology mountains tectonic plates rock layers geología montañas placas tectónicas rocas"},
+ {"id": "aioceans", "s": "eng", "i": ["print"], "n": "Train an AI to clean the ocean", "nE": "Entrena una IA para limpiar el océano", "h": "Teach a real machine-learning model to tell fish from trash, and see how the examples you give it shape what it learns.", "hE": "Enseña a un modelo real de aprendizaje automático a distinguir peces de basura, y mira cómo los ejemplos que le das cambian lo que aprende.", "w": "virt", "t": "45 min", "c": "Free", "l": 1, "sf": "g", "a": [12], "es": 1, "m": "A computer or tablet", "mE": "Una computadora o tableta", "src": "CodeAI (formerly Code.org)", "srcE": "CodeAI (antes Code.org)", "u": "https://code.org/oceans", "note": "Change the language to Español at the bottom of the page.", "noteE": "Cambia el idioma a Español al final de la página.", "k": "ai machine learning artificial intelligence ocean code ia aprendizaje automático inteligencia artificial océano programación"},
+ {"id": "cloudjar", "s": "space", "i": ["nature"], "n": "Make a cloud in a jar", "nE": "Haz una nube en un frasco", "h": "Use hot water and ice to make a real cloud form inside a jar, and learn the three things every cloud needs.", "hE": "Usa agua caliente y hielo para que se forme una nube de verdad dentro de un frasco, y aprende las tres cosas que necesita toda nube.", "w": "home", "t": "20 min", "c": "Household stuff", "l": 1, "sf": "a", "a": [12], "m": "A clear jar, hot water, ice cubes and a few other household items listed on the page", "mE": "Un frasco transparente, agua caliente, cubos de hielo y algunas otras cosas de casa que aparecen en la página", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/cumulus-maximus-test-weather-you-can-make-your-own-cloud", "note": "Hot water: ask an adult to pour it.", "noteE": "Agua caliente: pide a un adulto que la sirva.", "k": "cloud weather condensation nube clima condensación"},
+ {"id": "ballooncar", "s": "eng", "i": ["build", "flight"], "n": "Build a balloon car", "nE": "Construye un carro de globo", "h": "Design a car powered by air rushing out of a balloon, then improve it until it rolls as far as it can.", "hE": "Diseña un carro impulsado por el aire que sale de un globo y mejóralo hasta que llegue lo más lejos posible.", "w": "home", "t": "1 hour", "c": "Household stuff", "l": 2, "sf": "a", "a": [12, 14], "m": "Cardboard, bottle caps, wooden skewers, straws, a balloon, tape", "mE": "Cartón, tapas de botella, palitos de brocheta, popotes, un globo y cinta", "src": "Science Buddies", "u": "https://www.sciencebuddies.org/stem-activities/balloon-car", "note": "Cutting cardboard and skewers takes a sharp tool, so have an adult nearby.", "noteE": "Para cortar el cartón y los palitos se necesita una herramienta filosa, así que ten un adulto cerca.", "k": "car newton friction engineering design carro newton fricción ingeniería diseño"},
+ {"id": "natsel", "s": "bio", "i": ["body", "nature"], "n": "Watch natural selection happen", "nE": "Observa la selección natural", "h": "Add wolves, change the environment and watch which bunny genes win out over many generations.", "hE": "Agrega lobos, cambia el ambiente y mira qué genes de conejo ganan con el paso de muchas generaciones.", "w": "virt", "t": "20 min", "c": "Free", "l": 1, "sf": "g", "a": [12, 14], "es": 1, "esU": "https://phet.colorado.edu/es/simulations/natural-selection", "m": "A computer or tablet", "mE": "Una computadora o tableta", "src": "PhET Simulations", "srcE": "Simulaciones PhET", "u": "https://phet.colorado.edu/en/simulations/natural-selection", "k": "evolution genes natural selection simulation evolución genes selección natural simulación"},
+ {"id": "atom", "s": "chem", "i": ["kitchen"], "n": "Build an atom", "nE": "Construye un átomo", "h": "Add protons, neutrons and electrons one at a time and see which element, ion or isotope you have made.", "hE": "Agrega protones, neutrones y electrones uno por uno y mira qué elemento, ion o isótopo formaste.", "w": "virt", "t": "20 min", "c": "Free", "l": 1, "sf": "g", "a": [12, 14], "es": 1, "esU": "https://phet.colorado.edu/es/simulations/build-an-atom", "m": "A computer or tablet", "mE": "Una computadora o tableta", "src": "PhET Simulations", "srcE": "Simulaciones PhET", "u": "https://phet.colorado.edu/en/simulations/build-an-atom", "k": "atom proton neutron electron element periodic table átomo protón neutrón electrón elemento tabla periódica"},
+ {"id": "gas", "s": "phys", "i": ["flight", "kitchen"], "n": "Squeeze and heat a gas", "nE": "Aprieta y calienta un gas", "h": "Pump particles into a box, heat it up, shrink it and see how pressure, volume and temperature are linked.", "hE": "Bombea partículas en una caja, caliéntala, hazla más pequeña y mira cómo se relacionan la presión, el volumen y la temperatura.", "w": "virt", "t": "30 min", "c": "Free", "l": 2, "sf": "g", "a": [14], "es": 1, "esU": "https://phet.colorado.edu/es/simulations/gas-properties", "m": "A computer or tablet", "mE": "Una computadora o tableta", "src": "PhET Simulations", "srcE": "Simulaciones PhET", "u": "https://phet.colorado.edu/en/simulations/gas-properties", "k": "gas pressure temperature volume particles gas presión temperatura volumen partículas"}
+];
+let done=new Set(),xl=E;
+try{done=new Set(JSON.parse(localStorage.getItem('stemlab-done')||'[]'))}catch(e){}
+const xs={int:'all',where:'all',age:'all',q:''};
+const tick='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function xcard(x){
+  const on=done.has(x.id),nm=L(x,'n');
+  const instr=u('instr')+(ES()&&!x.es?' (en inglés)':'');
+  const meta=[tm(x.t),u('lv')[x.l],ES()?COST[x.c]:x.c,...(x.a.length>1?[]:[ageTxt(x.a)]),...(x.es?[`<b lang="es">${u('esTag')}</b>`]:[])].map(v=>`<span>${v}</span>`).join(' · ');
+  const note=x.id==='snowflake'?u('p3dS'):x.note?L(x,'note'):'';
+  return `<article class="xp" id="x-${x.id}" tabindex="-1" aria-labelledby="xh-${x.id}" style="--c:${S[x.s].c}"><p class="kick">${L(S[x.s],'name')} · ${wn(x.w)}</p><div><h3 id="xh-${x.id}">${nm}</h3><p class="by">${L(x,'src')}</p></div><p>${L(x,'h')}</p><p class="meta">${meta}</p><p class="safe safe-${x.sf}"><i aria-hidden="true"></i>${x.sf==='g'?u('green'):u('amber')}</p><p class="mat"><b>${u('need')}</b> ${L(x,'m')}</p>${note?`<p class="note">${note}</p>`:''}<div class="acts"><a class="go" href="${x.u}" target="_blank" rel="noopener" data-ev="exp-${x.id}">${instr}${nt()}</a>${x.esU?`<a class="go alt" href="${x.esU}" target="_blank" rel="noopener" lang="es" hreflang="es" data-ev="exp-es-${x.id}">${u('esBtn')}${nt()}</a>`:''}<button type="button" class="done" data-done="${x.id}" aria-pressed="${on}">${tick}${u('doneIt')}<span class="sr">: ${nm}</span></button></div></article>`;
+}
+function xrender(){
+  const q=xs.q.trim().toLowerCase();
+  xl=E.filter(x=>(xs.int==='all'||x.i.includes(xs.int))&&(xs.age==='all'||x.a.includes(+xs.age))&&(xs.where==='all'||x.w===xs.where)&&(!st.es||x.es)&&(!q||[x.n,x.nE,x.h,x.hE,x.src,x.m,x.mE,x.k,S[x.s].name,S[x.s].nameE,...x.i.flatMap(k=>[I[k].name,I[k].nameE]),...W[x.w]].join(' ').toLowerCase().includes(q)));
+  $('#xcards').innerHTML=xl.map(xcard).join('');
+  $('#xcount').textContent=u('xshow')(xl.length,E.length,[...done].filter(id=>E.some(x=>x.id===id)).length);
+  const xn=$('#xnote');xn.hidden=xs.int!=='print';xn.innerHTML=xs.int==='print'?`${u('p3d')} <a href="#find-3d" data-ev="find3d-library">${u('p3dL')}</a>`:'';
+  const e=$('#xempty');
+  if(xl.length){e.hidden=true}else{e.hidden=false;e.innerHTML=`${u('xempty')}<br><button type="button" class="chip" data-xreset>${u('clear')}</button>`}
+  document.querySelectorAll('[data-xint]').forEach(b=>b.setAttribute('aria-pressed',xs.int===b.dataset.xint));
+  document.querySelectorAll('[data-xwhere]').forEach(b=>b.setAttribute('aria-pressed',xs.where===b.dataset.xwhere));
+  document.querySelectorAll('[data-xage]').forEach(b=>b.setAttribute('aria-pressed',xs.age===b.dataset.xage));
+  document.querySelectorAll('.estog').forEach(b=>b.setAttribute('aria-pressed',st.es));
+  try{fsync()}catch(e){}
+}
+
+/* Start-here picks: four quick, varied experiments (chemistry, engineering, biology, physics). */
+const P=[
+ ['toothpaste','Yeast and pharmacy-strength peroxide push a tower of foam out of a bottle. Then you find out what the yeast was doing.','La levadura y el agua oxigenada de farmacia sacan una torre de espuma de una botella. Después descubres qué estaba haciendo la levadura.'],
+ ['rockets','Build a launcher from pipe and a bottle, then work out how high your rocket went.','Arma un lanzador con tubos y una botella, y calcula qué altura alcanzó tu cohete.'],
+ ['miniscope','One small lens turns your phone camera into a microscope. Try salt, a leaf or your own skin.','Una lente pequeña convierte la cámara de tu teléfono en microscopio. Prueba con sal, una hoja o tu propia piel.'],
+ ['motor','A battery, a magnet and a bent copper wire that spins on its own. The instructions explain why.','Una pila, un imán y un alambre de cobre doblado que gira solo. Las instrucciones explican por qué.']
+];
+const exById=Object.fromEntries(E.map(x=>[x.id,x]));
+function picks(){
+  $('#picks').innerHTML=P.map(([id,en,es])=>{const x=exById[id];return `<li class="pick" style="--c:${S[x.s].c}"><a href="#x-${id}" data-xjump="${id}" data-ev="pick-${id}"><b>${L(x,'n')}</b><span>${ES()?es:en}</span><small><i aria-hidden="true" style="background:${x.sf==='g'?'#2f9e44':'#ffb000'}"></i>${tm(x.t)} · ${x.sf==='g'?u('green'):u('amber')}</small></a></li>`}).join('');
+}
+function xshow(id){
+  if(!document.getElementById('x-'+id)){xs.int='all';xs.where='all';xs.age='all';xs.q='';$('#xq').value='';if(st.es&&!exById[id].es)st.es=false;render();xrender()}
+  const el=document.getElementById('x-'+id);if(!el)return;
+  document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');el.scrollIntoView({block:'center'});el.focus({preventScroll:true});
+}
+
+/* ---------- Near Boston ---------- */
+const B=[ {"id": "bpl", "n": "Boston Public Library: Teen Central", "nE": "Biblioteca Pública de Boston: Teen Central", "w": "Central Library, Copley Square (Boylston St, 2nd floor)", "wE": "Biblioteca Central, Copley Square (Boylston St, 2.º piso)", "d": "A teens-only digital makerspace called The Lab. Bring a 3D model saved as an STL file and the staff 3D print it for you.", "dE": "Un makerspace digital solo para adolescentes llamado The Lab. Lleva un modelo 3D guardado como archivo STL y el personal lo imprime en 3D por ti.", "tags": [["Free", "Gratis"], ["Teens only", "Solo adolescentes"]], "u": "https://www.bpl.org/teens/teen-central", "links": [["How BPL 3D printing works", "Cómo funciona la impresión 3D en la BPL", "https://guides.bpl.org/3d/print"]]},
+ {"id": "cpl", "n": "Cambridge Public Library: The Hive", "nE": "Biblioteca Pública de Cambridge: The Hive", "w": "Main Library, 449 Broadway, Cambridge", "wE": "Biblioteca Principal, 449 Broadway, Cambridge", "d": "Free 3D printers and laser cutters with a Minuteman library card. From age 12 you can work on your own after a safety training; under 12 you come with an adult.", "dE": "Impresoras 3D y cortadoras láser gratis con una credencial de las bibliotecas Minuteman. Desde los 12 años puedes trabajar por tu cuenta después de una capacitación de seguridad; si tienes menos de 12, vas con un adulto.", "tags": [["Free", "Gratis"], ["Ages 12+ on your own", "Desde 12 años por tu cuenta"]], "u": "https://www.cambridgema.gov/cpl/hoursandlocations/thehive"},
+ {"id": "brookline", "n": "Brookline Public Library: ideaSPACE", "nE": "Biblioteca Pública de Brookline: ideaSPACE", "w": "Brookline", "wE": "Brookline", "d": "Library staff 3D print your design (Brookline residents first), and you can borrow a small 3D printer to take home with your library card.", "dE": "El personal de la biblioteca imprime en 3D tu diseño (primero los residentes de Brookline), y puedes llevarte prestada a casa una impresora 3D pequeña con tu credencial.", "tags": [["Free", "Gratis"], ["Lends 3D printers", "Presta impresoras 3D"]], "u": "https://www.brooklinelibrary.org/ideaspace/home", "links": [["Borrow a 3D printer", "Pide prestada una impresora 3D", "https://brooklinelibrary.org/thing/3d-printers"]]},
+ {"id": "fabville", "n": "FabVille", "nE": "FabVille", "w": "Somerville High School", "wE": "Somerville High School", "d": "Somerville's free digital fabrication lab, with 3D printers, laser cutters and a CNC machine, open to Somerville residents.", "dE": "El laboratorio gratuito de fabricación digital de Somerville, con impresoras 3D, cortadoras láser y una máquina CNC, abierto para residentes de Somerville.", "tags": [["Free", "Gratis"], ["Somerville residents", "Residentes de Somerville"]], "u": "https://www.somervillema.gov/fabville"},
+ {"id": "fablab", "n": "Fab Lab Boston at South End Technology Center", "nE": "Fab Lab Boston en el South End Technology Center", "w": "359 Columbus Ave, South End", "wE": "359 Columbus Ave, South End", "d": "The first public Fab Lab, started with MIT. Its Learn 2 Teach, Teach 2 Learn program trains teens in digital fabrication and then has them teach it to others.", "dE": "El primer Fab Lab público, creado con el MIT. Su programa Learn 2 Teach, Teach 2 Learn capacita a adolescentes en fabricación digital y luego les pide que se la enseñen a otros.", "tags": [["Teen program", "Programa para adolescentes"]], "u": "https://southendtechcenter.org"},
+ {"id": "asylum", "n": "Artisans Asylum", "nE": "Artisans Asylum", "w": "Somerville", "wE": "Somerville", "d": "A large community workshop with almost every tool. Ages 12 to 18 can only join through a paid family membership, working alongside an adult.", "dE": "Un gran taller comunitario con casi todas las herramientas. De 12 a 18 años solo se puede entrar con una membresía familiar de pago y trabajando junto a un adulto.", "tags": [["Paid", "De pago"], ["With an adult", "Con un adulto"]], "u": "https://www.artisansasylum.com"}
+];
+function boston(){
+  $('#bgrid').innerHTML=B.map(b=>`<li class="place" id="b-${b.id}"><h3><a href="${b.u}" target="_blank" rel="noopener" data-ev="boston-${b.id}">${L(b,'n')}<span aria-hidden="true"> &#8599;</span><span class="sr">${u('nt')}</span></a></h3><p class="meta where">${L(b,'w')}</p><p>${L(b,'d')}</p><ul class="ptags">${b.tags.map(t=>`<li${t[0]==='Paid'?' class="paid"':''}>${ES()?t[1]:t[0]}</li>`).join('')}</ul>${(b.links||[]).map(l=>`<a class="more" href="${l[2]}" target="_blank" rel="noopener" data-ev="boston-${b.id}-more">${ES()?l[1]:l[0]}${nt()}</a>`).join('')}</li>`).join('');
+}
+/* ---------- Suggestions (no personal data collected) ---------- */
+const SFORM=(window.STEMLAB_SUGGEST_FORM||'').trim(),SMAIL=(window.STEMLAB_SUGGEST_EMAIL||'').trim();
+const PII=/[^\s@]+@[^\s@]+\.[a-z]{2,}|(?:\+?\d[\s().-]*){9,}/i;
+function stxt(){
+  const sel=$('#stype'),t=sel.options[sel.selectedIndex].text,n=$('#sname').value.trim(),l=$('#slink').value.trim(),w=$('#swhy').value.trim();
+  return {n,l,w,text:`${u('sHead')}\n${u('sTypeL')}: ${t}\n${u('sNameL')}: ${n||'-'}\n${u('sLinkL')}: ${l||'-'}${w?`\n${u('sWhyL')}: ${w}`:''}`};
+}
+function smake(){
+  const err=$('#serr'),o=stxt();
+  err.hidden=true;
+  if(!o.n&&!o.l){err.textContent=u('sNeed');err.hidden=false;$('#sname').focus();return}
+  if(PII.test([o.n,o.w].join(' '))||/@/.test(o.l)){err.textContent=u('sPII');err.hidden=false;return}
+  $('#stext').value=o.text;$('#sout').hidden=false;$('#sstat').textContent='';
+  const fl=$('#sformlink'),ml=$('#smail');
+  fl.hidden=!SFORM;if(SFORM)fl.href=SFORM;
+  ml.hidden=!SMAIL;if(SMAIL)ml.href=`mailto:${SMAIL}?subject=${encodeURIComponent(u('sHead'))}&body=${encodeURIComponent(o.text)}`;
+  $('#shelp').textContent=SFORM||SMAIL?u('sSome'):u('sNone');
+  track('suggest-ready-'+$('#stype').value+'-'+lang);
+  $('#stext').focus();
+}
+function scopy(){
+  const ta=$('#stext'),ok=()=>{$('#sstat').textContent=u('sCopied');track('suggest-copy-'+lang)},bad=()=>{ta.select();$('#sstat').textContent=u('sCopyFail')};
+  const old=()=>{try{ta.select();document.execCommand('copy')?ok():bad()}catch(e){bad()}};
+  try{navigator.clipboard?navigator.clipboard.writeText(ta.value).then(ok,old):old()}catch(e){old()}
+}
+
+/* ---------- Static text & chips per language ---------- */
+const enTxt={},enPh={},enAria={};
+document.querySelectorAll('[data-i18n]').forEach(el=>enTxt[el.dataset.i18n]=el.innerHTML);
+document.querySelectorAll('[data-i18n-ph]').forEach(el=>enPh[el.dataset.i18nPh]=el.placeholder);
+document.querySelectorAll('[data-i18n-aria]').forEach(el=>enAria[el.dataset.i18nAria]=el.getAttribute('aria-label'));
+function buildChips(){
+  $('#topics').innerHTML=[['all',u('all'),null],...Object.entries(T).map(([k,v])=>[k,L(v,'name'),v.c])].map(([k,l,c])=>`<button type="button" class="chip" data-topic="${k}">${l}</button>`).join('');
+  $('#ages').innerHTML=[['all',u('allAges')],['12',u('ages12')],['14',u('ages14')],['saved',u('savedChip')]].map(([k,l])=>`<button type="button" class="chip" data-age="${k}">${l}${k==='saved'?' <span>(<span id="nSaved">0</span>)</span>':''}</button>`).join('');
+  $('#xints').innerHTML=[['all',u('allInt'),null,E.length],...Object.entries(I).map(([k,v])=>[k,L(v,'name'),v.c,E.filter(x=>x.i.includes(k)).length])].map(([k,l,c,n])=>`<button type="button" class="chip" data-xint="${k}" data-ev="int-${k}">${l} <span class="count">${n}</span></button>`).join('');
+  $('#xage').innerHTML=[['all',u('allAges')],['12',u('ages12')],['14',u('ages14')]].map(([k,l])=>`<button type="button" class="chip" data-xage="${k}" data-ev="xage-${k}">${l} <span class="count">${k==='all'?E.length:E.filter(x=>x.a.includes(+k)).length}</span></button>`).join('');
+  $('#xwhere').innerHTML=[['all',u('any')],...Object.keys(W).map(k=>[k,wn(k)])].map(([k,l])=>`<button type="button" class="chip" data-xwhere="${k}">${l}</button>`).join('');
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.title=u('title');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;el.innerHTML=ES()&&STR_ES[k]!=null?STR_ES[k]:enTxt[k]});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.dataset.i18nPh;el.placeholder=ES()&&PH_ES[k]?PH_ES[k]:enPh[k]});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const k=el.dataset.i18nAria;el.setAttribute('aria-label',ES()&&ARIA_ES[k]?ARIA_ES[k]:enAria[k])});
+  const lb=$('#lang');lb.textContent=u('langBtn');lb.lang=ES()?'en':'es';lb.setAttribute('aria-label',u('langAria'));
+  buildChips();missions();picks();render();xrender();boston();
+  if(!$('#sout').hidden)$('#sout').hidden=true;
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button,a');if(!b)return;
+  if(b.dataset.ev)track(b.dataset.ev+'-'+lang);
+  if(b.id==='lang'){lang=ES()?'en':'es';try{localStorage.setItem('stemlab-lang',lang)}catch(e){}applyLang();track('switch-to-'+lang);$('#lang').focus()}
+  else if(b.classList.contains('fbtn')){fopen(b,b.getAttribute('aria-expanded')!=='true')}
+  else if(b.dataset.topic){st.topic=b.dataset.topic;render()}
+  else if(b.dataset.age){if(b.dataset.age==='saved'){st.onlySaved=true;st.age='all'}else{st.onlySaved=false;st.age=b.dataset.age}render()}
+  else if(b.dataset.star){const id=b.dataset.star;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem('stemlab-saved',JSON.stringify([...saved]))}catch(e){}render();const nb=document.querySelector(`[data-star="${id}"]`)||document.querySelector('#cards .star,#empty:not([hidden]) button');if(nb)nb.focus()}
+  else if(b.hasAttribute('data-reset')){reset();$('#q').focus()}
+  else if(b.dataset.xjump){ev.preventDefault();xshow(b.dataset.xjump)}
+  else if(b.id==='surprise'){const pool=E.filter(x=>!st.es||x.es),x=pool[Math.floor(Math.random()*pool.length)];track('surprise-'+x.id+'-'+lang);xshow(x.id)}
+  else if(b.dataset.jump){ev.preventDefault();const id=b.dataset.jump;if(!document.getElementById('r-'+id))reset();show(id)}
+  else if(b.dataset.xint){xs.int=b.dataset.xint;xrender()}
+  else if(b.dataset.xwhere){xs.where=b.dataset.xwhere;xrender()}
+  else if(b.dataset.xage){xs.age=b.dataset.xage;xrender()}
+  else if(b.id==='scopy'){scopy()}
+  else if(b.id==='smail'){track('suggest-email-'+lang)}
+  else if(b.id==='sformlink'){track('suggest-form-'+lang)}
+  else if(b.classList.contains('estog')){st.es=!st.es;if(st.es)track('filter-es-on-'+lang);render();xrender();b.focus()}
+  else if(b.dataset.done){const id=b.dataset.done;if(done.has(id))done.delete(id);else{done.add(id);track('done-'+id+'-'+lang)}try{localStorage.setItem('stemlab-done',JSON.stringify([...done]))}catch(e){}xrender();const nb=document.querySelector(`[data-done="${id}"]`);if(nb)nb.focus()}
+  else if(b.hasAttribute('data-xreset')){xs.int='all';xs.where='all';xs.age='all';xs.q='';st.es=false;$('#xq').value='';render();xrender();$('#xq').focus()}
+  else if(b.id==='showSaved'){st.onlySaved=true;st.age='all';st.topic='all';st.q='';$('#q').value='';render()}
+});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('.scene').pauseAnimations?.();
+$('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
+$('#xq').addEventListener('input',e=>{xs.q=e.target.value;xrender()});
+$('#sform').addEventListener('submit',e=>{e.preventDefault();smake()});
+$('#nRes').textContent=R.length;$('#nExp').textContent=E.length;
+applyLang();
+if(matchMedia('(min-width: 900px)').matches){fopen($('#xfbtn'),true);fopen($('#rfbtn'),true)}
+track('visit-'+lang);
+}
+
+</script>
+</body>
+</html>
